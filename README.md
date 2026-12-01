@@ -37,13 +37,15 @@ Chaque jour, [Claudia](https://claudia.gallery) donne un concert dans le décor 
 flowchart TD
     A([23 h 50, heure de Toronto<br/>réveil et vérifications]) --> B[Attendre minuit]
     B --> C[Recharger l'énigme jusqu'à sa sortie]
-    C --> D[Solution Python rapide<br/>validée sur l'exemple]
-    D --> E[Vérification croisée<br/>par une 2e solution]
-    E --> F{Les deux d'accord ?}
-    F -- non --> G[Corriger] --> E
+    C --> D1[Solution 1 : Python direct<br/>validée sur l'exemple]
+    C --> D2[Solution 2 : approche indépendante<br/>autre méthode ou force brute]
+    D1 & D2 --> F{Même réponse<br/>sur l'input ?}
+    F -- non --> G[Trouver la cause<br/>et corriger] --> F
     F -- oui --> H[Soumission automatique<br/>partie 1, puis partie 2]
     H --> I[Publication GitHub<br/>du jour précédent<br/>un jour de décalage]
-    I --> J[Phase B : ports COBOL, ASM, etc.<br/>mauvais outil, visualisation,<br/>README du jour]
+    I --> J1[Commande de la scène<br/>à Claudia 🎤]
+    I --> J[Phase B : ports COBOL, ASM, Java, etc.<br/>mesures CPU et mémoire, mauvais outil,<br/>visualisation, README du jour]
+    J1 -.-> K
     J --> K([Résumé envoyé à Alexandre])
 ```
 
@@ -100,13 +102,15 @@ Les ports (COBOL, assembleur, C, Rust, Go, Java, JavaScript), les solutions « m
 flowchart TD
     A([23:50 America/Toronto<br/>wake-up and checks]) --> B[Wait for midnight]
     B --> C[Reload the puzzle until it appears]
-    C --> D[Fast Python solution<br/>validated on the example]
-    D --> E[Cross-check<br/>with a second solution]
-    E --> F{Do they agree?}
-    F -- no --> G[Fix] --> E
+    C --> D1[Solution 1: direct Python<br/>validated on the example]
+    C --> D2[Solution 2: independent approach<br/>other method or brute force]
+    D1 & D2 --> F{Same answer<br/>on the input?}
+    F -- no --> G[Find the cause<br/>and fix] --> F
     F -- yes --> H[Automatic submission<br/>part 1, then part 2]
     H --> I[Publish the previous day<br/>on GitHub<br/>one-day delay]
-    I --> J[Phase B: COBOL, ASM, and other ports<br/>wrong-tool solutions, visualization,<br/>day README]
+    I --> J1[Order the scene<br/>from Claudia 🎤]
+    I --> J[Phase B: COBOL, ASM, Java, and other ports<br/>CPU and memory benchmarks, wrong tool,<br/>visualization, day README]
+    J1 -.-> K
     J --> K([Summary sent to Alexandre])
 ```
 
