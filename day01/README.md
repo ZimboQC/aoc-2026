@@ -1,5 +1,9 @@
 # Jour 1 / Day 1 — *Dusty Shed* (le cabanon poussiéreux)
 
+![Claudia en concert dans le cabanon poussiéreux / Claudia live in the Dusty Shed](viz/claudia-jour01.png)
+
+*🎤 Scène 1 de la tournée de Claudia — « Dusty Shed » · Stop 1 of Claudia's tour.*
+
 [Français](#francais) · [English](#english)
 
 ---

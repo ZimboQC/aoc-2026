@@ -2,6 +2,17 @@
 
 [Français](#francais) · [English](#english)
 
+## 🎤 La tournée de Claudia · Claudia's Advent tour
+
+Chaque jour, [Claudia](https://claudia.gallery) donne un concert dans le décor de l'énigme. · Every day, Claudia plays a show set in that day's puzzle.
+
+<!-- tournee:debut -->
+| Jour 1 · Dusty Shed |
+|:---:|
+| [![Jour 1](day01/viz/claudia-jour01.png)](day01/README.md) |
+<!-- tournee:fin -->
+
+
 ---
 
 <a id="francais"></a>
