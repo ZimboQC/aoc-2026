@@ -1,38 +1,48 @@
-# 🎄 Advent of Code 2026 : un agent IA qui lit, résout, vérifie et soumet
+# 🎄 Advent of Code 2026
 
-**Parcours B, « Automatisez avec l'IA ».** Aucune ligne de ce dépôt n'a été écrite à la main. Chaque nuit, un agent IA (**Grok Bot**) lit l'énigme, écrit plusieurs solutions qui se font concurrence, attend qu'elles s'entendent sur la réponse, puis la soumet lui-même. Le lendemain, il refait le jour en **COBOL**, en **assembleur x86-64** et dans quelques autres langages, mesure le plus rapide et anime la solution.
+[Français](#francais) · [English](#english)
 
-## Le système
+---
 
-- **Déclencheur :** une routine Grok Bot se réveille chaque nuit à **0 h 01 (heure de Toronto)** du 1ᵉʳ au 12 décembre, une minute après la sortie de l'énigme.
-- **Méthode :** la boucle **pstack** (rechercher → coder en compétition → vérifier en boucle → réviser → démontrer).
-- **Règle d'or :** on ne soumet jamais une réponse qu'une seule solution a trouvée. Il faut au moins **deux solutions indépendantes d'accord** sur l'input réel, et toutes doivent passer l'exemple de l'énoncé.
+<a id="francais"></a>
+
+## Français
+
+### Un agent IA qui lit, résout, vérifie et soumet
+
+**Parcours B, « Automatisez avec l'IA ».** Aucune ligne de ce dépôt n'a été écrite à la main. Chaque nuit, un agent IA (**Grok Bot**) lit l'énigme, écrit une solution Python rapide, la fait confirmer par une deuxième solution indépendante, puis soumet la réponse lui-même. Une fois les étoiles obtenues, il refait le jour en **COBOL**, en **assembleur x86-64** et dans d'autres langages, mesure le plus rapide, anime la solution et rédige le [README du jour](day01/README.md), en français et en anglais.
+
+### Le système
+
+- **Réveil à 23 h 50** (heure de Toronto), la veille : la routine vérifie que le cookie AoC est encore valide, que les outils sont prêts et que GitHub répond.
+- **Attente de minuit :** elle recharge la page du jour aux quelques secondes jusqu'à ce que l'énigme sorte.
+- **Les étoiles d'abord, vite :** une solution Python directe, validée sur l'exemple, puis une **vérification croisée** par une deuxième solution indépendante. On ne soumet que si les deux s'entendent. La partie 2 suit tout de suite.
+- **Soumission automatique** sous le compte du participant.
+- **Publication sur GitHub avec un jour de décalage :** le jour N est commité tout de suite, mais n'est poussé qu'après minuit le lendemain, pour ne rien publier le jour même du casse-tête.
+- **Phase B**, une fois les étoiles en poche : ports (COBOL, assembleur, C, Rust, Go, JavaScript), solutions « mauvais outil, bonne réponse », visualisation, et le README bilingue du jour.
 - **Politesse envers le site :** l'input est téléchargé une seule fois puis gardé en cache. En cas de refus, on respecte le délai imposé et on fait un nombre limité de nouveaux essais.
 
 ```mermaid
 flowchart TD
-    A([0 h 01, heure de Toronto<br/>la routine Grok Bot se réveille]) --> B[Lire l'énoncé<br/>et télécharger l'input une fois]
-    B --> C[Rechercher : type de problème,<br/>pièges, cas limites]
-    C --> D1[Candidate A]
-    C --> D2[Candidate B]
-    C --> D3[Candidate C]
-    D1 & D2 & D3 --> E{Exemple OK<br/>et consensus<br/>sur l'input ?}
-    E -- non --> F[Chercher pourquoi elles diffèrent<br/>et corriger] --> E
-    E -- oui --> G[Soumettre la partie 1]
-    G --> H{Acceptée ?}
-    H -- non --> I[Attendre le délai du site<br/>et réviser] --> E
-    H -- oui --> J[Partie 2 : même boucle] --> K[Révision critique<br/>de la gagnante]
-    K --> L[Phase B : ports COBOL, assembleur, C, Rust, Go, JS<br/>banc d'essai, mauvais outil, animation, compte rendu]
-    L --> M([Résumé envoyé à Alexandre au réveil])
+    A([23 h 50, heure de Toronto<br/>réveil et vérifications]) --> B[Attendre minuit]
+    B --> C[Recharger l'énigme jusqu'à sa sortie]
+    C --> D[Solution Python rapide<br/>validée sur l'exemple]
+    D --> E[Vérification croisée<br/>par une 2e solution]
+    E --> F{Les deux d'accord ?}
+    F -- non --> G[Corriger] --> E
+    F -- oui --> H[Soumission automatique<br/>partie 1, puis partie 2]
+    H --> I[Publication GitHub<br/>du jour précédent<br/>un jour de décalage]
+    I --> J[Phase B : ports COBOL, ASM, etc.<br/>mauvais outil, visualisation,<br/>README du jour]
+    J --> K([Résumé envoyé à Alexandre])
 ```
 
-## Tableau des jours
+### Tableau des jours
 
 | Jour | Énigme | Étoiles | Essais | ★1 (Toronto) | ★2 (Toronto) | Langages | Le plus rapide | Compte rendu |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Dusty Shed | ★★ | 2 (0 refus) | 0 h 09 min 23 s | 0 h 09 min 38 s | Python, C, Rust, Go, JavaScript, **COBOL**, **assembleur x86-64** + SQL, pipeline Unix, awk | Assembleur : 0,14 ms (médiane, processus complet) | [day01/writeup.md](day01/writeup.md) |
+| 1 | Dusty Shed | ★★ | 2 (0 refus) | 0 h 09 min 23 s | 0 h 09 min 38 s | Python, C, Rust, Go, JavaScript, **COBOL**, **assembleur x86-64** + SQL, pipeline Unix, awk | Assembleur : 0,14 ms (médiane, processus complet) | [day01/README.md](day01/README.md) |
 
-## Structure d'un jour
+### Structure d'un jour
 
 ```
 dayNN/
@@ -44,11 +54,76 @@ dayNN/
 ├── viz/             animation GIF + aperçu PNG + script
 ├── verify.sh        vérifie toutes les solutions sur l'exemple et l'input
 ├── notes.md         notes de recherche
-└── writeup.md       compte rendu du jour
+└── README.md        compte rendu du jour, en français puis en anglais
 ```
 
 Comme Advent of Code le demande, **l'énoncé et les inputs ne sont pas publiés** (voir [`.gitignore`](.gitignore)). Pour tout reproduire, il faut mettre les siens dans `dayNN/input.txt` et `dayNN/example.txt`.
 
-## Déclaration d'usage de l'IA
+### Déclaration d'usage de l'IA
 
-> Solutions générées et soumises automatiquement par un agent IA (Grok Bot), selon la méthode pstack : lecture de l'énoncé, plusieurs solutions concurrentes, validation sur l'exemple et consensus avant chaque soumission, puis soumission automatique. Les ports (COBOL, assembleur, C, Rust, Go, JavaScript), les solutions « mauvais outil », les bancs d'essai, les visualisations et les comptes rendus sont aussi générés par l'IA. Aucune intervention humaine sur le code. Le participant a choisi la méthode, les langages et les catégories visées.
+> Solutions générées et soumises automatiquement par un agent IA (Grok Bot) : lecture de l'énoncé, code Python validé sur l'exemple, puis soumission. Aucune intervention humaine sur le code.
+
+Les ports (COBOL, assembleur, C, Rust, Go, JavaScript), les solutions « mauvais outil », les bancs d'essai, les visualisations et les comptes rendus sont aussi générés par l'IA. Le participant a choisi la méthode, les langages et les catégories visées.
+
+---
+
+<a id="english"></a>
+
+## English
+
+### An AI agent that reads, solves, verifies and submits
+
+**Track B, "Automate with AI".** No line in this repository was written by hand. Each night, an AI agent (**Grok Bot**) reads the puzzle, writes a fast Python solution, has it confirmed by a second independent solution, then submits the answer itself. Once the stars are in, it redoes the day in **COBOL**, **x86-64 assembly** and a few other languages, benchmarks the fastest, animates the solution and writes the [day README](day01/README.md), in French and in English.
+
+### The system
+
+- **Wake-up at 23:50** (America/Toronto), the evening before: the routine checks that the AoC cookie is still valid, that the tools are ready and that GitHub responds.
+- **Wait for midnight:** it reloads the day's page every few seconds until the puzzle appears.
+- **Stars first, quickly:** a straightforward Python solution, validated on the example, then a **cross-check** by a second independent solution. Nothing is submitted unless both agree. Part 2 follows immediately.
+- **Automatic submission** under the participant's account.
+- **GitHub publication with a one-day delay:** day N is committed right away, but is only pushed after midnight the following day, so that complete solutions are never published on the puzzle's own day.
+- **Phase B**, once the stars are secured: ports (COBOL, assembly, C, Rust, Go, JavaScript), "wrong tool, right answer" solutions, visualization, and the day's bilingual README.
+- **Courtesy to the site:** the input is downloaded once and then cached. On a rejection, the required wait is respected and only a limited number of further attempts are made.
+
+```mermaid
+flowchart TD
+    A([23:50 America/Toronto<br/>wake-up and checks]) --> B[Wait for midnight]
+    B --> C[Reload the puzzle until it appears]
+    C --> D[Fast Python solution<br/>validated on the example]
+    D --> E[Cross-check<br/>with a second solution]
+    E --> F{Do they agree?}
+    F -- no --> G[Fix] --> E
+    F -- yes --> H[Automatic submission<br/>part 1, then part 2]
+    H --> I[Publish the previous day<br/>on GitHub<br/>one-day delay]
+    I --> J[Phase B: COBOL, ASM, and other ports<br/>wrong-tool solutions, visualization,<br/>day README]
+    J --> K([Summary sent to Alexandre])
+```
+
+### Day-by-day table
+
+| Day | Puzzle | Stars | Attempts | ★1 (Toronto) | ★2 (Toronto) | Languages | Fastest | Write-up |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Dusty Shed | ★★ | 2 (0 rejected) | 00:09:23 | 00:09:38 | Python, C, Rust, Go, JavaScript, **COBOL**, **x86-64 assembly** + SQL, Unix pipeline, awk | Assembly: 0.14 ms (median, full process) | [day01/README.md](day01/README.md) |
+
+### Layout of a day
+
+```
+dayNN/
+├── best.py          submitted solution (consensus winner)
+├── sol_*.py         competing candidates
+├── ports/<lang>/    solve.* + run.sh (build in /tmp, then run)
+├── wrong-tool/      "wrong tool, right answer" solutions
+├── bench/           benchmark + raw results
+├── viz/             GIF animation + PNG preview + script
+├── verify.sh        checks every solution on the example and the input
+├── notes.md         research notes
+└── README.md        write-up for the day, in French then in English
+```
+
+As Advent of Code requests, **the puzzle statement and the inputs are not published** (see [`.gitignore`](.gitignore)). To reproduce everything, you need to provide your own in `dayNN/input.txt` and `dayNN/example.txt`.
+
+### AI-use declaration
+
+> Solutions generated and submitted automatically by an AI agent (Grok Bot): the puzzle is read, Python code is validated against the example, then the answer is submitted. No human intervention on the code.
+
+The ports (COBOL, assembly, C, Rust, Go, JavaScript), the "wrong tool" solutions, the benchmarks, the visualizations and the write-ups are also generated by the AI. The participant chose the method, the languages and the prize categories being targeted.
