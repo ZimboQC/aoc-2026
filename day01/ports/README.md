@@ -14,3 +14,4 @@ ports/<langage>/run.sh chemin/vers/input.txt   # imprime partie 1, puis partie 2
 | go | Go 1.27 | `go build -o solve solve.go` |
 | cobol | GnuCOBOL 3.2 | `cobc -x -O2 -free -o solve solve.cob` |
 | javascript | Node 24 | aucune : `node solve.js input.txt` |
+| java | OpenJDK 25 (javac + java) | `javac -d /tmp/aoc01_java Solve.java` puis `java -cp /tmp/aoc01_java Solve input.txt` (flags JVM par défaut) |

@@ -15,7 +15,7 @@ check() { # nom, commande...
   done
 }
 check "Python (best.py)"  python3 best.py
-for l in c rust go javascript asm cobol; do check "$l" "ports/$l/run.sh"; done
+for l in c rust go javascript asm cobol java; do check "$l" "ports/$l/run.sh"; done
 check "SQL (sqlite3)"     wrong-tool/run-sql.sh
 check "Pipeline Unix"     wrong-tool/pipeline.sh
 check "awk"               awk -f wrong-tool/oneliner.awk

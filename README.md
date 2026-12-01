@@ -30,7 +30,7 @@ Chaque jour, [Claudia](https://claudia.gallery) donne un concert dans le décor 
 - **Les étoiles d'abord, vite :** une solution Python directe, validée sur l'exemple, puis une **vérification croisée** par une deuxième solution indépendante. On ne soumet que si les deux s'entendent. La partie 2 suit tout de suite.
 - **Soumission automatique** sous le compte du participant.
 - **Publication sur GitHub avec un jour de décalage :** le jour N est commité tout de suite, mais n'est poussé qu'après minuit le lendemain, pour ne rien publier le jour même du casse-tête.
-- **Phase B**, une fois les étoiles en poche : ports (COBOL, assembleur, C, Rust, Go, JavaScript), solutions « mauvais outil, bonne réponse », visualisation, et le README bilingue du jour.
+- **Phase B**, une fois les étoiles en poche : ports (COBOL, assembleur, C, Rust, Go, Java, JavaScript), solutions « mauvais outil, bonne réponse », visualisation, mesures de temps / CPU / mémoire, et le README bilingue du jour.
 - **Politesse envers le site :** l'input est téléchargé une seule fois puis gardé en cache. En cas de refus, on respecte le délai imposé et on fait un nombre limité de nouveaux essais.
 
 ```mermaid
@@ -51,7 +51,7 @@ flowchart TD
 
 | Jour | Énigme | Étoiles | Essais | ★1 (Toronto) | ★2 (Toronto) | Langages | Le plus rapide | Compte rendu |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Dusty Shed | ★★ | 2 (0 refus) | 0 h 09 min 23 s | 0 h 09 min 38 s | Python, C, Rust, Go, JavaScript, **COBOL**, **assembleur x86-64** + SQL, pipeline Unix, awk | Assembleur : 0,14 ms (médiane, processus complet) | [day01/README.md](day01/README.md) |
+| 1 | Dusty Shed | ★★ | 2 (0 refus) | 0 h 09 min 23 s | 0 h 09 min 38 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + SQL, pipeline Unix, awk | Assembleur : 0,31 ms écoulé, 0,23 ms CPU, 680 KiB RSS (médianes, processus complet) | [day01/README.md](day01/README.md) |
 
 ### Structure d'un jour
 
@@ -74,7 +74,7 @@ Comme Advent of Code le demande, **l'énoncé et les inputs ne sont pas publiés
 
 > Solutions générées et soumises automatiquement par un agent IA (Grok Bot) : lecture de l'énoncé, code Python validé sur l'exemple, puis soumission. Aucune intervention humaine sur le code.
 
-Les ports (COBOL, assembleur, C, Rust, Go, JavaScript), les solutions « mauvais outil », les bancs d'essai, les visualisations et les comptes rendus sont aussi générés par l'IA. Le participant a choisi la méthode, les langages et les catégories visées.
+Les ports (COBOL, assembleur, C, Rust, Go, Java, JavaScript), les solutions « mauvais outil », les bancs d'essai, les visualisations et les comptes rendus sont aussi générés par l'IA. Le participant a choisi la méthode, les langages et les catégories visées.
 
 ---
 
@@ -84,7 +84,7 @@ Les ports (COBOL, assembleur, C, Rust, Go, JavaScript), les solutions « mauvais
 
 ### An AI agent that reads, solves, verifies and submits
 
-**Track B, "Automate with AI".** No line in this repository was written by hand. Each night, an AI agent (**Grok Bot**) reads the puzzle, writes a fast Python solution, has it confirmed by a second independent solution, then submits the answer itself. Once the stars are in, it redoes the day in **COBOL**, **x86-64 assembly** and a few other languages, benchmarks the fastest, animates the solution and writes the [day README](day01/README.md), in French and in English.
+**Track B, "Automate with AI".** No line in this repository was written by hand. Each night, an AI agent (**Grok Bot**) reads the puzzle, writes a fast Python solution, has it confirmed by a second independent solution, then submits the answer itself. Once the stars are in, it redoes the day in **COBOL**, **x86-64 assembly**, **Java** and a few other languages, measures wall time, CPU and memory, animates the solution and writes the [day README](day01/README.md), in French and in English.
 
 ### The system
 
@@ -93,7 +93,7 @@ Les ports (COBOL, assembleur, C, Rust, Go, JavaScript), les solutions « mauvais
 - **Stars first, quickly:** a straightforward Python solution, validated on the example, then a **cross-check** by a second independent solution. Nothing is submitted unless both agree. Part 2 follows immediately.
 - **Automatic submission** under the participant's account.
 - **GitHub publication with a one-day delay:** day N is committed right away, but is only pushed after midnight the following day, so that complete solutions are never published on the puzzle's own day.
-- **Phase B**, once the stars are secured: ports (COBOL, assembly, C, Rust, Go, JavaScript), "wrong tool, right answer" solutions, visualization, and the day's bilingual README.
+- **Phase B**, once the stars are secured: ports (COBOL, assembly, C, Rust, Go, Java, JavaScript), "wrong tool, right answer" solutions, visualization, wall / CPU / memory measurements, and the day's bilingual README.
 - **Courtesy to the site:** the input is downloaded once and then cached. On a rejection, the required wait is respected and only a limited number of further attempts are made.
 
 ```mermaid
@@ -114,7 +114,7 @@ flowchart TD
 
 | Day | Puzzle | Stars | Attempts | ★1 (Toronto) | ★2 (Toronto) | Languages | Fastest | Write-up |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Dusty Shed | ★★ | 2 (0 rejected) | 00:09:23 | 00:09:38 | Python, C, Rust, Go, JavaScript, **COBOL**, **x86-64 assembly** + SQL, Unix pipeline, awk | Assembly: 0.14 ms (median, full process) | [day01/README.md](day01/README.md) |
+| 1 | Dusty Shed | ★★ | 2 (0 rejected) | 00:09:23 | 00:09:38 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + SQL, Unix pipeline, awk | Assembly: 0.31 ms wall, 0.23 ms CPU, 680 KiB RSS (medians, full process) | [day01/README.md](day01/README.md) |
 
 ### Layout of a day
 
@@ -137,4 +137,4 @@ As Advent of Code requests, **the puzzle statement and the inputs are not publis
 
 > Solutions generated and submitted automatically by an AI agent (Grok Bot): the puzzle is read, Python code is validated against the example, then the answer is submitted. No human intervention on the code.
 
-The ports (COBOL, assembly, C, Rust, Go, JavaScript), the "wrong tool" solutions, the benchmarks, the visualizations and the write-ups are also generated by the AI. The participant chose the method, the languages and the prize categories being targeted.
+The ports (COBOL, assembly, C, Rust, Go, Java, JavaScript), the "wrong tool" solutions, the benchmarks, the visualizations and the write-ups are also generated by the AI. The participant chose the method, the languages and the prize categories being targeted.
