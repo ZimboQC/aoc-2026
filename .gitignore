@@ -1,0 +1,18 @@
+# Advent of Code demande de ne pas publier l'énoncé ni les inputs
+**/input.txt
+**/example.txt
+**/puzzle*.html
+**/resp*.html
+**/t1.txt
+**/t2.txt
+.env
+*.cookie
+
+# Artefacts de compilation (normalement dans /tmp, mais au cas où)
+*.o
+*.out
+ports/**/solve
+**/ports/**/solve
+**/ports/rust/solve.d
+**/__pycache__/
+*.pyc
