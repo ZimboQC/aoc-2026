@@ -1,5 +1,9 @@
 # Jour 2 / Day 2 — *Fulminating Farmland* (la ferme fulminante)
 
+![Claudia en concert à la ferme fulminante / Claudia live at the Fulminating Farmland](viz/claudia-jour02.png)
+
+*🎤 Scène 2 de la tournée de Claudia — « Fulminating Farmland » · Stop 2 of Claudia's tour.*
+
 [Français](#francais) · [English](#english)
 
 ---

@@ -7,9 +7,9 @@
 Chaque jour, [Claudia](https://claudia.gallery) donne un concert dans le décor de l'énigme. · Every day, Claudia plays a show set in that day's puzzle.
 
 <!-- tournee:debut -->
-| Jour 1 · Dusty Shed |
-|:---:|
-| [![Jour 1](day01/viz/claudia-jour01.png)](day01/README.md) |
+| Jour 1 · Dusty Shed | Jour 2 · Fulminating Farmland |
+|:---:|:---:|
+| [![Jour 1](day01/viz/claudia-jour01.png)](day01/README.md) | [![Jour 2](day02/viz/claudia-jour02.png)](day02/README.md) |
 <!-- tournee:fin -->
 
 
