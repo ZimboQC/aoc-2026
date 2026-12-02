@@ -2,7 +2,7 @@
 
 ![Claudia en concert dans le cabanon poussiéreux / Claudia live in the Dusty Shed](viz/claudia-jour01.png)
 
-*🎤 Scène 1 de la tournée de Claudia — « Dusty Shed » · Stop 1 of Claudia's tour.*
+*🚂 Arrêt 1 du voyage de l'Avent de Claudia — « Dusty Shed » · Stop 1 of Claudia's Advent journey.*
 
 [Français](#francais) · [English](#english)
 

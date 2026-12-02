@@ -2,9 +2,9 @@
 
 [Français](#francais) · [English](#english)
 
-## 🎤 La tournée de Claudia · Claudia's Advent tour
+## 🚂 Le voyage de l'Avent de Claudia · Claudia's Advent journey
 
-Chaque jour, [Claudia](https://claudia.gallery) donne un concert dans le décor de l'énigme. · Every day, Claudia plays a show set in that day's puzzle.
+Chaque nuit, le train s'arrête dans le décor de l'énigme : [Claudia](https://claudia.gallery) descend, en habits de Noël, prête main-forte aux lutins et rapporte un petit souvenir qui ira décorer le sapin du wagon. Douze arrêts, comme les cases d'un calendrier de l'Avent. · Every night the train stops in that day's puzzle: Claudia steps off in her Christmas outfit, lends the elves a hand and brings back a small keepsake for the tree in her carriage. Twelve stops, like the doors of an Advent calendar.
 
 <!-- tournee:debut -->
 | Jour 1 · Dusty Shed | Jour 2 · Fulminating Farmland |
@@ -43,7 +43,7 @@ flowchart TD
     F -- non --> G[Trouver la cause<br/>et corriger] --> F
     F -- oui --> H[Soumission automatique<br/>partie 1, puis partie 2]
     H --> I[Publication GitHub<br/>du jour précédent<br/>un jour de décalage]
-    I --> J1[Commande de la scène<br/>à Claudia 🎤]
+    I --> J1[Commande de la scène<br/>à Claudia 🚂]
     I --> J[Phase B : ports COBOL, ASM, Java, etc.<br/>mesures CPU et mémoire, mauvais outil,<br/>visualisation, README du jour]
     J1 -.-> K
     J --> K([Résumé envoyé à Alexandre])
@@ -111,7 +111,7 @@ flowchart TD
     F -- no --> G[Find the cause<br/>and fix] --> F
     F -- yes --> H[Automatic submission<br/>part 1, then part 2]
     H --> I[Publish the previous day<br/>on GitHub<br/>one-day delay]
-    I --> J1[Order the scene<br/>from Claudia 🎤]
+    I --> J1[Order the scene<br/>from Claudia 🚂]
     I --> J[Phase B: COBOL, ASM, Java, and other ports<br/>CPU and memory benchmarks, wrong tool,<br/>visualization, day README]
     J1 -.-> K
     J --> K([Summary sent to Alexandre])
