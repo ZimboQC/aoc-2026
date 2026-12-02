@@ -17,3 +17,4 @@ ports/**/solve
 **/__pycache__/
 *.pyc
 **/rejected.txt
+**/aoc.sh
