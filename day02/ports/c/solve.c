@@ -1,0 +1,82 @@
+/* AoC 2026 jour 2 — Fulminating Farmland, en C.
+   Une passe : partie 1 (distance modulo 6) + compteurs par couleur.
+   Partie 2 : glouton par couleurs (vider la couleur courante, puis sauter le plus loin). */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+static char buf[1 << 22];
+static signed char col[256];
+
+static void init_col(void) {
+    memset(col, -1, sizeof col);
+    col['r'] = 0; col['o'] = 1; col['y'] = 2; col['g'] = 3; col['b'] = 4; col['v'] = 5;
+}
+
+static void solve(const char *b, size_t n, long long *p1, long long *p2) {
+    long long cnt[6] = {0}, tot = 0;
+    int pos = 0;
+    for (size_t i = 0; i < n; i++) {
+        int t = col[(unsigned char)b[i]];
+        if (t < 0) continue;
+        int d = t - pos - 1; d = ((d % 6) + 6) % 6 + 1;
+        tot += d; pos = t; cnt[t]++;
+    }
+    *p1 = tot;
+    tot = 0; pos = 0;
+    for (;;) {
+        tot += 6 * cnt[pos]; cnt[pos] = 0;
+        int d;
+        for (d = 5; d >= 1; d--) {
+            int t = (pos + d) % 6;
+            if (cnt[t]) { tot += d; cnt[t]--; pos = t; break; }
+        }
+        if (d == 0) break;
+    }
+    *p2 = tot;
+}
+
+static int env_int(const char *key, int def) {
+    const char *s = getenv(key);
+    return (s && *s) ? atoi(s) : def;
+}
+static int cmp_ll(const void *a, const void *b) {
+    long long x = *(const long long *)a, y = *(const long long *)b;
+    return (x > y) - (x < y);
+}
+static void bench(const char *b, size_t n) {
+    int warmup = env_int("AOC_BENCH_WARMUP", 5000), N = env_int("AOC_BENCH_N", 5000);
+    long long p1 = 0, p2 = 0;
+    for (int i = 0; i < warmup; i++) solve(b, n, &p1, &p2);
+    long long f1 = p1, f2 = p2;
+    long long *times = malloc((size_t)N * sizeof *times);
+    if (!times) { perror("malloc"); exit(1); }
+    for (int i = 0; i < N; i++) {
+        struct timespec a, c;
+        clock_gettime(CLOCK_MONOTONIC, &a);
+        solve(b, n, &p1, &p2);
+        clock_gettime(CLOCK_MONOTONIC, &c);
+        times[i] = (c.tv_sec - a.tv_sec) * 1000000000LL + (c.tv_nsec - a.tv_nsec);
+        if (p1 != f1 || p2 != f2) { fprintf(stderr, "réponse instable\n"); exit(1); }
+    }
+    qsort(times, (size_t)N, sizeof *times, cmp_ll);
+    long long sum = 0;
+    for (int i = 0; i < N; i++) sum += times[i];
+    printf("%lld\n%lld\n", f1, f2);
+    fprintf(stderr, "BENCH median_ns=%lld min_ns=%lld max_ns=%lld mean_ns=%lld n=%d warmup=%d\n",
+            times[N / 2], times[0], times[N - 1], sum / N, N, warmup);
+    free(times);
+}
+
+int main(int argc, char **argv) {
+    FILE *f = fopen(argc > 1 ? argv[1] : "input.txt", "rb");
+    if (!f) { perror("fopen"); return 1; }
+    size_t n = fread(buf, 1, sizeof buf, f);
+    fclose(f);
+    init_col();
+    if (getenv("AOC_BENCH")) { bench(buf, n); return 0; }
+    long long p1, p2;
+    solve(buf, n, &p1, &p2);
+    printf("%lld\n%lld\n", p1, p2);
+    return 0;
+}

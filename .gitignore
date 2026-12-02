@@ -16,3 +16,4 @@ ports/**/solve
 **/ports/rust/solve.d
 **/__pycache__/
 *.pyc
+**/rejected.txt
