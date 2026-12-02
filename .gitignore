@@ -18,3 +18,6 @@ ports/**/solve
 *.pyc
 **/rejected.txt
 **/aoc.sh
+
+# Versions de travail des scènes de Claudia (seule la version finale est publiée)
+**/viz/claudia-jour*-*
