@@ -1,6 +1,7 @@
 # Advent of Code demande de ne pas publier l'énoncé ni les inputs
 **/input.txt
 **/example.txt
+**/example*.txt
 **/puzzle*.html
 **/resp*.html
 **/t1.txt
@@ -21,3 +22,7 @@ ports/**/solve
 
 # Versions de travail des scènes de Claudia (seule la version finale est publiée)
 **/viz/claudia-jour*-*
+
+# Outils locaux de la nuit (attente de minuit, gabarit) : pas publiés
+**/wait.sh
+**/template.py
