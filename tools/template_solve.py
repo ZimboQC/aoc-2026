@@ -1,5 +1,6 @@
 """Gabarit : cp tools/template_solve.py dayNN/solve_a.py (et solve_b.py), remplir EXAMPLE, EXPECT, parse, part1, part2.
-Usage : python3 solve_a.py L   (L = 1 ou 2) ; lit input.txt dans le dossier courant ; la dernière ligne imprimée = la réponse."""
+Usage : python3 solve_a.py L   (L = 1 ou 2) ; lit input.txt dans le dossier courant ; la dernière ligne imprimée = la réponse.
+Pour lancer solve_b sous pypy3, la première ligne du fichier doit être exactement : #!pypy"""
 import sys; sys.path[:0] = ["/workspace/aoc-2026/tools"]
 from aoclib import *
 L = int(sys.argv[1]) if len(sys.argv) > 1 else 1

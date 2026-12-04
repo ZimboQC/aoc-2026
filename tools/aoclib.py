@@ -16,6 +16,19 @@ LISTES   merge(iv) intervalles fermés fusionnés | total_len(iv) | prefix(a) so
          pairs(a) paires i<j (combinations(a,2))
 Les noms re-exportés : cache, Counter, defaultdict, deque, heappush, heappop, combinations, permutations, product,
 accumulate, chain, count, reduce, gcd, prod, comb, perm, isqrt, re.
+
+GROS OUTILS (hors stdlib ; les importer à la demande, pas depuis ce module)
+  z3        SAT / SMT, congruences, systèmes d'entiers, « existe-t-il x tel que… ».
+            from z3 import Ints, Solver, sat; x,y=Ints('x y'); s=Solver(); s.add(2*x+y==11, x-y==1); assert s.check()==sat; s.model()
+  networkx  Graphes : coupe minimale, composantes, plus courts chemins, flot (ex. 3 arêtes à couper).
+            import networkx as nx; G=nx.Graph(); G.add_edges_from(E); cut=nx.minimum_edge_cut(G); comps=list(nx.connected_components(G))
+  sympy     Algèbre exacte : solve, système linéaire, fractions, diophantien.
+            from sympy import symbols, Eq, solve, Matrix, linsolve; x,y=symbols('x y'); solve([Eq(2*x+y,11), Eq(x-y,1)], [x,y])
+  scipy     Optimisation linéaire / entière (linprog, milp), FFT, plus proches voisins.
+            from scipy.optimize import linprog; linprog(c=[-1,-1], A_ub=[[1,1]], b_ub=[5], bounds=(0,None), method='highs')
+  pypy3     Boucles Python pures (force brute, DP) : souvent 10–30× plus rapide que python3.
+            Première ligne de solve_b.py : #!pypy  (aoc_fast lance pypy3, et retombe sur python3 si pypy3 ou un import manque).
+            Ici z3, networkx, sympy et aoclib tournent sous pypy3 ; scipy/numpy, non.
 """
 import re
 import sys
