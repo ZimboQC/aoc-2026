@@ -1,0 +1,191 @@
+"""aoclib : aide-mémoire AoC (stdlib seule). `from aoclib import *`  (sys.path : tools/ ou PYTHONPATH)
+
+ENTRÉE   lines(t) lignes sans vides finaux | paras(t) blocs séparés par ligne vide (listes de lignes)
+         read(path="input.txt") texte brut | ints(s) tous les entiers (négatifs ok) | uints(s) sans signe
+         words(s) mots alphabétiques | chunks(seq,n) tranches de n | transpose(rows) colonnes
+GRILLE   gdict(t) -> {(r,c):ch} | glist(t) -> [[ch]] | dims(t) -> (H,W) | find(t,ch) -> [(r,c)]
+         N4/N8 décalages (dr,dc), DIRS={'U','D','L','R'} | nb4(p)/nb8(p) voisins | inb(p,H,W) dans la grille
+         rot_l(v)/rot_r(v) rotation 90° de (a,b) | manh(p,q) distance de Manhattan | neg(v) opposé
+         flood(starts,ok) composante connexe (4 voisins) | show(gdict) grille -> texte
+GRAPHES  bfs(start,nbrs,goal=None) -> dist dict (ou dist du but) | dijkstra(start,nbrs,goal=None) nbrs(u)->[(v,w)]
+         topo(deps) tri topologique {n:[préreqs]} | UF(n) union-find (.find .union .size) | cycle(f,x0) -> (début,période)
+MATHS    gcd, lcm(*a), prod(it) | modinv(a,m) | crt([(r,m),...]) -> (x,M) | divisors(n) | sieve(n) -> [premiers]
+         digits(n) | isqrt | comb, perm, cache (re-exports) | sign(x) | shoelace(pts) aire | min_period(s,wild='?')
+         bisect_first(lo,hi,pred) plus petit x tel que pred(x) (pred monotone)
+LISTES   merge(iv) intervalles fermés fusionnés | total_len(iv) | prefix(a) sommes préfixes | windows(a,k)
+         pairs(a) paires i<j (combinations(a,2))
+Les noms re-exportés : cache, Counter, defaultdict, deque, heappush, heappop, combinations, permutations, product,
+accumulate, chain, count, reduce, gcd, prod, comb, perm, isqrt, re.
+"""
+import re
+import sys
+import heapq
+from heapq import heappush, heappop
+from collections import Counter, defaultdict, deque
+from functools import cache, reduce
+from itertools import combinations, permutations, product, accumulate, chain, count
+from math import gcd, prod, comb, perm, isqrt
+
+__all__ = [n for n in """re sys cache Counter defaultdict deque heappush heappop combinations permutations product
+accumulate chain count reduce gcd prod comb perm isqrt lines paras read ints uints words chunks transpose gdict glist
+dims find N4 N8 DIRS nb4 nb8 inb rot_l rot_r manh neg flood show bfs dijkstra topo UF cycle lcm modinv crt divisors
+sieve digits sign shoelace min_period bisect_first merge total_len prefix windows pairs""".split()]
+
+# ---------- entrée ----------
+def lines(t): return t.strip("\n").split("\n") if t.strip() else []
+def paras(t): return [p.split("\n") for p in t.strip("\n").split("\n\n") if p.strip()]
+def read(path="input.txt"):
+    with open(path) as f: return f.read()
+_INT = re.compile(r"-?\d+"); _UINT = re.compile(r"\d+")
+def ints(s): return [int(x) for x in _INT.findall(s)]
+def uints(s): return [int(x) for x in _UINT.findall(s)]
+def words(s): return re.findall(r"[A-Za-z]+", s)
+def chunks(seq, n): return [seq[i:i + n] for i in range(0, len(seq), n)]
+def transpose(rows): return ["".join(c) if isinstance(rows[0], str) else list(c) for c in zip(*rows)]
+
+# ---------- grille ----------
+N4 = ((-1, 0), (0, 1), (1, 0), (0, -1))
+N8 = N4 + ((-1, 1), (1, 1), (1, -1), (-1, -1))
+DIRS = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1), "^": (-1, 0), "v": (1, 0), "<": (0, -1), ">": (0, 1)}
+def gdict(t): return {(r, c): ch for r, l in enumerate(lines(t)) for c, ch in enumerate(l)}
+def glist(t): return [list(l) for l in lines(t)]
+def dims(t):
+    L = lines(t) if isinstance(t, str) else t
+    return len(L), (len(L[0]) if L else 0)
+def find(t, ch):
+    L = lines(t) if isinstance(t, str) else t
+    return [(r, c) for r, l in enumerate(L) for c, x in enumerate(l) if x == ch]
+def nb4(p): r, c = p; return [(r + a, c + b) for a, b in N4]
+def nb8(p): r, c = p; return [(r + a, c + b) for a, b in N8]
+def inb(p, H, W): return 0 <= p[0] < H and 0 <= p[1] < W
+def rot_r(v): return (v[1], -v[0])
+def rot_l(v): return (-v[1], v[0])
+def neg(v): return (-v[0], -v[1])
+def manh(p, q): return abs(p[0] - q[0]) + abs(p[1] - q[1])
+def flood(starts, ok):
+    seen = set(starts); st = list(starts)
+    while st:
+        p = st.pop()
+        for q in nb4(p):
+            if q not in seen and ok(q): seen.add(q); st.append(q)
+    return seen
+def show(g):
+    if not g: return ""
+    R = max(r for r, _ in g) + 1; C = max(c for _, c in g) + 1
+    return "\n".join("".join(g.get((r, c), " ") for c in range(C)) for r in range(R))
+
+# ---------- graphes ----------
+def bfs(start, nbrs, goal=None):
+    """nbrs(u) -> itérable de voisins. Renvoie dict dist, ou la distance du but (None si inatteignable)."""
+    starts = start if isinstance(start, (list, set)) else [start]
+    d = {s: 0 for s in starts}; q = deque(starts)
+    while q:
+        u = q.popleft()
+        if goal is not None and (u == goal if not callable(goal) else goal(u)): return d[u]
+        for v in nbrs(u):
+            if v not in d: d[v] = d[u] + 1; q.append(v)
+    return d if goal is None else None
+def dijkstra(start, nbrs, goal=None):
+    """nbrs(u) -> [(v, poids)]. Renvoie dict dist, ou la distance du but (None si inatteignable)."""
+    d = {start: 0}; h = [(0, 0, start)]; k = 0
+    while h:
+        du, _, u = heapq.heappop(h)
+        if du > d.get(u, 1 << 60): continue
+        if goal is not None and (u == goal if not callable(goal) else goal(u)): return du
+        for v, w in nbrs(u):
+            nd = du + w
+            if nd < d.get(v, 1 << 60): d[v] = nd; k += 1; heapq.heappush(h, (nd, k, v))
+    return d if goal is None else None
+def topo(deps):
+    """deps = {n: [préreqs]} -> ordre topologique (ValueError si cycle)."""
+    indeg = {n: 0 for n in deps}; out = defaultdict(list)
+    for n, ps in deps.items():
+        for p in ps: indeg.setdefault(p, 0); out[p].append(n); indeg[n] += 1
+    q = deque(sorted(n for n, k in indeg.items() if k == 0)); res = []
+    while q:
+        n = q.popleft(); res.append(n)
+        for m in out[n]:
+            indeg[m] -= 1
+            if indeg[m] == 0: q.append(m)
+    if len(res) != len(indeg): raise ValueError("cycle")
+    return res
+class UF:
+    def __init__(s, n=0): s.p = list(range(n)); s.sz = [1] * n
+    def find(s, x):
+        while s.p[x] != x: s.p[x] = s.p[s.p[x]]; x = s.p[x]
+        return x
+    def union(s, a, b):
+        a, b = s.find(a), s.find(b)
+        if a == b: return False
+        if s.sz[a] < s.sz[b]: a, b = b, a
+        s.p[b] = a; s.sz[a] += s.sz[b]; return True
+    def size(s, x): return s.sz[s.find(x)]
+def cycle(f, x0):
+    """Détection de cycle de x -> f(x). Renvoie (mu, lam) : début du cycle et période."""
+    seen = {}; x = x0; i = 0
+    while x not in seen: seen[x] = i; x = f(x); i += 1
+    return seen[x], i - seen[x]
+
+# ---------- maths ----------
+def lcm(*a): return reduce(lambda x, y: x * y // gcd(x, y), a, 1)
+def modinv(a, m):
+    g, x, _ = _egcd(a % m, m)
+    if g != 1: raise ValueError("pas d'inverse")
+    return x % m
+def _egcd(a, b):
+    x0, x1, y0, y1 = 1, 0, 0, 1
+    while b: q, a, b = a // b, b, a % b; x0, x1 = x1, x0 - q * x1; y0, y1 = y1, y0 - q * y1
+    return a, x0, y0
+def crt(pairs):
+    """[(reste, modulo), ...] (modulos non nécessairement premiers entre eux) -> (x, M) ou None si incompatible."""
+    x, M = 0, 1
+    for r, m in pairs:
+        g, p, _ = _egcd(M, m)
+        if (r - x) % g: return None
+        l = M // g * m
+        x = (x + M * ((r - x) // g * p % (m // g))) % l; M = l
+    return x, M
+def divisors(n):
+    ds = []; i = 1
+    while i * i <= n:
+        if n % i == 0:
+            ds.append(i)
+            if i * i != n: ds.append(n // i)
+        i += 1
+    return sorted(ds)
+def sieve(n):
+    if n < 2: return []
+    s = bytearray([1]) * (n + 1); s[0] = s[1] = 0
+    for i in range(2, isqrt(n) + 1):
+        if s[i]: s[i * i::i] = bytearray(len(range(i * i, n + 1, i)))
+    return [i for i, v in enumerate(s) if v]
+def digits(n): return [int(c) for c in str(abs(n))]
+def sign(x): return (x > 0) - (x < 0)
+def shoelace(pts):
+    """Aire (nombre, peut être demi-entier) d'un polygone [(x,y)...]."""
+    return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))) / 2
+def min_period(s, wild="?"):
+    """Jour 4 : plus petit p tel que s[r::p] n'ait qu'une couleur connue pour chaque r (joker wild ignoré)."""
+    for p in range(1, len(s) + 1):
+        if all(len({c for c in s[r::p] if c != wild}) <= 1 for r in range(p)): return p
+    return len(s)
+def bisect_first(lo, hi, pred):
+    """Plus petit x dans [lo, hi] tel que pred(x) (pred monotone faux..vrai) ; hi+1 si jamais vrai."""
+    while lo <= hi:
+        m = (lo + hi) // 2
+        if pred(m): hi = m - 1
+        else: lo = m + 1
+    return lo
+
+# ---------- listes ----------
+def merge(iv):
+    """Intervalles fermés d'entiers [(a,b)...] -> fusionnés (les adjacents b+1==a fusionnent aussi)."""
+    out = []
+    for a, b in sorted(iv):
+        if out and a <= out[-1][1] + 1: out[-1][1] = max(out[-1][1], b)
+        else: out.append([a, b])
+    return [tuple(x) for x in out]
+def total_len(iv): return sum(b - a + 1 for a, b in merge(iv))
+def prefix(a): return [0] + list(accumulate(a))
+def windows(a, k): return [a[i:i + k] for i in range(len(a) - k + 1)]
+def pairs(a): return list(combinations(a, 2))

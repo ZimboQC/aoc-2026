@@ -27,3 +27,14 @@ ports/**/solve
 **/wait.sh
 **/template.py
 **/wait.out
+
+# Mode course : script de soumission local, ses tests, et ses fichiers de travail (jamais publiés)
+tools/aoc_fast.py
+tools/test_aoc_fast.py
+**/puzzle.md
+**/answers.json
+**/race-*.out
+**/race-*.err
+**/race-*.rc
+**/race-*.pid
+**/race-verify-*.txt

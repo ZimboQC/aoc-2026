@@ -1,0 +1,18 @@
+"""Gabarit : cp tools/template_solve.py dayNN/solve_a.py (et solve_b.py), remplir EXAMPLE, EXPECT, parse, part1, part2.
+Usage : python3 solve_a.py L   (L = 1 ou 2) ; lit input.txt dans le dossier courant ; la dernière ligne imprimée = la réponse."""
+import sys; sys.path[:0] = ["/workspace/aoc-2026/tools"]
+from aoclib import *
+L = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+EXAMPLE = '''
+'''
+EXAMPLE2 = None                  # exemple propre à la partie 2 (sinon EXAMPLE sert aux deux)
+EXPECT = {1: None, 2: None}      # réponses de l'exemple, ex. {1: 16, 2: 45}
+def parse(t): return lines(t)
+def part1(d): return None
+def part2(d): return None
+if __name__ == "__main__":
+    f = part1 if L == 1 else part2
+    ex = EXAMPLE2 if L == 2 and EXAMPLE2 else EXAMPLE
+    if EXPECT.get(L) is None: print("ATTENTION : pas de réponse d'exemple pour la partie", L, file=sys.stderr)
+    else: got = f(parse(ex.strip("\n"))); assert got == EXPECT[L], f"exemple partie {L} : obtenu {got}, attendu {EXPECT[L]}"
+    print(f(parse(read())))
