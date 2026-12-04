@@ -7,9 +7,9 @@
 Chaque nuit, le train s'arrête dans le décor de l'énigme : [Claudia](https://claudia.gallery) descend, en habits de Noël, prête main-forte aux lutins et rapporte un petit souvenir qui ira décorer le sapin du wagon. Douze arrêts, comme les cases d'un calendrier de l'Avent. · Every night the train stops in that day's puzzle: Claudia steps off in her Christmas outfit, lends the elves a hand and brings back a small keepsake for the tree in her carriage. Twelve stops, like the doors of an Advent calendar.
 
 <!-- tournee:debut -->
-| Jour 1 · Dusty Shed | Jour 2 · Fulminating Farmland |
-|:---:|:---:|
-| [![Jour 1](day01/viz/claudia-jour01.png)](day01/README.md) | [![Jour 2](day02/viz/claudia-jour02.png)](day02/README.md) |
+| Jour 1 · Dusty Shed | Jour 2 · Fulminating Farmland | Jour 3 · Foggy Forest |
+|:---:|:---:|:---:|
+| [![Jour 1](day01/viz/claudia-jour01.png)](day01/README.md) | [![Jour 2](day02/viz/claudia-jour02.png)](day02/README.md) | [![Jour 3](day03/viz/claudia-jour03.png)](day03/README.md) |
 <!-- tournee:fin -->
 
 

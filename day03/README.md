@@ -1,5 +1,9 @@
 # Jour 3 / Day 3 — *Foggy Forest* (la forêt brumeuse)
 
+![Claudia dans la forêt brumeuse / Claudia in the Foggy Forest](viz/claudia-jour03.png)
+
+*🚂 Arrêt 3 du voyage de l'Avent de Claudia — « Foggy Forest » · Stop 3 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---
