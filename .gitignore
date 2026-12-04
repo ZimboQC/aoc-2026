@@ -26,3 +26,4 @@ ports/**/solve
 # Outils locaux de la nuit (attente de minuit, gabarit) : pas publiés
 **/wait.sh
 **/template.py
+**/wait.out
