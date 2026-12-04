@@ -58,6 +58,22 @@ class T(unittest.TestCase):
         def f(n): return n if n < 2 else f(n - 1) + f(n - 2)
         self.assertEqual(f(50), 12586269025)
         for n in aoclib.__all__: self.assertTrue(hasattr(aoclib, n), n)
+    def test_new_helpers(self):
+        self.assertEqual(ranges("3-5\n10-14, 7-7"), [(3, 5), (10, 14), (7, 7)]); self.assertEqual(ranges("-5--3 x"), [(-5, -3)]); self.assertEqual(ranges("abc"), [])
+        self.assertEqual(ints("3-5"), [3, -5])
+        self.assertEqual(compress([5, 1, 5, 9]), ([1, 5, 9], {1: 0, 5: 1, 9: 2})); self.assertEqual(compress([5, 1], gap=True)[1], {1: 1, 5: 3}); self.assertEqual(compress([]), ([], {}))
+        g = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]; P = prefix2d(g)
+        self.assertEqual(rect_sum(P, 0, 0, 2, 2), 45); self.assertEqual(rect_sum(P, 1, 1, 2, 2), 28); self.assertEqual(rect_sum(P, 1, 0, 1, 2), 15)
+        self.assertEqual(rect_sum(P, 2, 2, 2, 2), 9); self.assertEqual(rect_sum(P, 2, 0, 1, 0), 0)
+        self.assertEqual(rect_sum(prefix2d([[True, False], [True, True]]), 0, 0, 1, 1), 3); self.assertEqual(prefix2d([]), [[0]])
+        E = {"aaa": ["you", "hhh"], "you": ["bbb", "ccc"], "bbb": ["ddd", "eee"], "ccc": ["ddd", "eee", "fff"], "ddd": ["ggg"], "eee": ["out"], "fff": ["out"], "ggg": ["out"], "hhh": ["ccc", "fff", "iii"], "iii": ["out"]}
+        self.assertEqual(count_paths(E, "you", "out"), 5); self.assertEqual(count_paths(lambda u: E.get(u, []), "you", "out"), 5)
+        self.assertEqual(count_paths(E, "you", "out", via=("ddd",)), 2); self.assertEqual(count_paths(E, "you", "out", via=("ddd", "fff")), 0)
+        F = {"svr": ["aaa", "bbb"], "aaa": ["fft"], "fft": ["ccc"], "bbb": ["tty"], "tty": ["ccc"], "ccc": ["ddd", "eee"], "ddd": ["hub"], "hub": ["fff"], "eee": ["dac"], "dac": ["fff"], "fff": ["ggg", "hhh"], "ggg": ["out"], "hhh": ["out"]}
+        self.assertEqual(count_paths(F, "svr", "out"), 8); self.assertEqual(count_paths(F, "svr", "out", via=("dac", "fft")), 2)
+        self.assertEqual(count_paths({"a": ["b"]}, "a", "a"), 1); self.assertEqual(count_paths({}, "a", "b"), 0)
+        with self.assertRaises(ValueError): count_paths({"a": ["b"], "b": ["a"]}, "a", "z")
+        D = {i: [i + 1, i + 2] for i in range(3000)}; self.assertGreater(count_paths(D, 0, 3000), 0)  # profond : pas de récursion
     def test_days_1_to_4(self):
         """Les 4 jours déjà faits, avec les exemples de l'énoncé (jour 4 : barcodes) et les entrées en cache si présentes."""
         self.assertEqual(sum(min_period(s) for s in "rgbrgbrgbr ?rv o??v???y ??bg?v?? ??b????? ???".split()), 16)

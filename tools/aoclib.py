@@ -12,7 +12,10 @@ GRAPHES  bfs(start,nbrs,goal=None) -> dist dict (ou dist du but) | dijkstra(star
 MATHS    gcd, lcm(*a), prod(it) | modinv(a,m) | crt([(r,m),...]) -> (x,M) | divisors(n) | sieve(n) -> [premiers]
          digits(n) | isqrt | comb, perm, cache (re-exports) | sign(x) | shoelace(pts) aire | min_period(s,wild='?')
          bisect_first(lo,hi,pred) plus petit x tel que pred(x) (pred monotone)
-LISTES   merge(iv) intervalles fermés fusionnés | total_len(iv) | prefix(a) sommes préfixes | windows(a,k)
+         prefix2d(g) -> P (sommes préfixes 2D d'une grille de nombres) | rect_sum(P,r1,c1,r2,c2) somme du rectangle inclusif
+         compress(vals,gap=False) -> (xs, idx) compression de coordonnées (gap=True : indices 2i+1, cases vides entre deux)
+         count_paths(succ,s,t,via=()) nombre de chemins s->t dans un graphe orienté sans cycle (via : nœuds obligatoires)
+LISTES   ranges(s) intervalles « a-b » -> [(a,b)] (ints("3-5") donnerait [3,-5] !) | merge(iv) intervalles fermés fusionnés | total_len(iv) | prefix(a) sommes préfixes | windows(a,k)
          pairs(a) paires i<j (combinations(a,2))
 Les noms re-exportés : cache, Counter, defaultdict, deque, heappush, heappop, combinations, permutations, product,
 accumulate, chain, count, reduce, gcd, prod, comb, perm, isqrt, re.
@@ -42,7 +45,7 @@ from math import gcd, prod, comb, perm, isqrt
 __all__ = [n for n in """re sys cache Counter defaultdict deque heappush heappop combinations permutations product
 accumulate chain count reduce gcd prod comb perm isqrt lines paras read ints uints words chunks transpose gdict glist
 dims find N4 N8 DIRS nb4 nb8 inb rot_l rot_r manh neg flood show bfs dijkstra topo UF cycle lcm modinv crt divisors
-sieve digits sign shoelace min_period bisect_first merge total_len prefix windows pairs""".split()]
+sieve digits sign shoelace min_period bisect_first ranges compress prefix2d rect_sum count_paths merge total_len prefix windows pairs""".split()]
 
 # ---------- entrée ----------
 def lines(t): return t.strip("\n").split("\n") if t.strip() else []
@@ -191,6 +194,44 @@ def bisect_first(lo, hi, pred):
     return lo
 
 # ---------- listes ----------
+_RANGE = re.compile(r"(-?\d+)-(-?\d+)")
+def ranges(s):
+    """Tous les intervalles « a-b » du texte -> [(a, b), ...] (entiers, négatifs permis : « -5--3 »). Piège : ints("3-5") = [3, -5]."""
+    return [(int(a), int(b)) for a, b in _RANGE.findall(s)]
+def compress(vals, gap=False):
+    """Compression de coordonnées. -> (xs, idx) : xs = valeurs distinctes triées, idx[v] = rang de v.
+    gap=True : idx[v] = 2*rang + 1, donc l'indice pair entre deux valeurs représente l'espace vide qui les sépare (et 0 / 2n+2 les bords)."""
+    xs = sorted(set(vals))
+    return xs, {v: (2 * i + 1 if gap else i) for i, v in enumerate(xs)}
+def prefix2d(g):
+    """Sommes préfixes 2D d'une grille de nombres (liste de listes ; les booléens comptent 0/1). P a (H+1) x (W+1) cases, P[0][*] = P[*][0] = 0."""
+    H = len(g); W = len(g[0]) if H else 0
+    P = [[0] * (W + 1) for _ in range(H + 1)]
+    for r in range(H):
+        for c in range(W): P[r + 1][c + 1] = P[r][c + 1] + P[r + 1][c] - P[r][c] + g[r][c]
+    return P
+def rect_sum(P, r1, c1, r2, c2):
+    """Somme de la grille sur le rectangle INCLUSIF lignes r1..r2, colonnes c1..c2 (P vient de prefix2d). 0 si r2<r1 ou c2<c1."""
+    if r2 < r1 or c2 < c1: return 0
+    return P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + P[r1][c1]
+def count_paths(succ, s, t, via=()):
+    """Nombre de chemins de s à t dans un graphe orienté SANS cycle (ValueError si cycle atteignable). Itératif (pas de limite de récursion).
+    succ : {u: [v, ...]} ou fonction u -> [v, ...] ; via : nœuds par lesquels le chemin doit passer (dans n'importe quel ordre). Jour 11 de 2025 : count_paths(G,'svr','out',('dac','fft'))."""
+    nb = succ if callable(succ) else (lambda u: succ.get(u, ()))
+    bit = {v: 1 << i for i, v in enumerate(dict.fromkeys(via))}; full = (1 << len(bit)) - 1
+    start = (s, bit.get(s, 0)); memo = {}; onstack = {start}; st = [(start, iter(nb(s)))]
+    while st:
+        (u, m), it = st[-1]
+        if u == t:
+            memo[(u, m)] = int(m == full); onstack.discard((u, m)); st.pop(); continue
+        for v in it:
+            k = (v, m | bit.get(v, 0))
+            if k in memo: continue
+            if k in onstack: raise ValueError("cycle")
+            onstack.add(k); st.append((k, iter(nb(v)))); break
+        else:
+            memo[(u, m)] = sum(memo[(v, m | bit.get(v, 0))] for v in nb(u)); onstack.discard((u, m)); st.pop()
+    return memo[start]
 def merge(iv):
     """Intervalles fermés d'entiers [(a,b)...] -> fusionnés (les adjacents b+1==a fusionnent aussi)."""
     out = []
