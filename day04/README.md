@@ -1,5 +1,9 @@
 # Jour 4 / Day 4 — *Perilous Pier* (le quai périlleux)
 
+![Claudia sur le quai périlleux / Claudia on the Perilous Pier](viz/claudia-jour04.png)
+
+*🚂 Arrêt 4 du voyage de l'Avent de Claudia — « Perilous Pier » · Stop 4 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---
