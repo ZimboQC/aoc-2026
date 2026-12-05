@@ -1,4 +1,5 @@
-"""Gabarit : cp tools/template_solve.py dayNN/solve_a.py (et solve_b.py), remplir EXAMPLE, EXPECT, parse, part1, part2.
+"""Gabarit. `aoc_fast.py wait N` le copie lui-même dans dayNN/solve_a.py avec EXAMPLE et EXPECT[1] déjà extraits de l'énoncé (la partie 2 ajoute EXPECT[2] / EXAMPLE2 sans toucher à part1) :
+vérifier d'un coup d'œil ce qui est affiché, puis écrire parse, part1, part2. (À la main : cp tools/template_solve.py dayNN/solve_a.py.)
 Usage : python3 solve_a.py L   (L = 1 ou 2) ; lit input.txt dans le dossier courant ; la dernière ligne imprimée = la réponse.
 Pour lancer solve_b sous pypy3, la première ligne du fichier doit être exactement : #!pypy"""
 import sys; sys.path[:0] = ["/workspace/aoc-2026/tools"]

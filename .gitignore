@@ -33,6 +33,7 @@ tools/aoc_fast.py
 tools/test_aoc_fast.py
 **/puzzle.md
 **/answers.json
+**/extract.json
 **/race-*.out
 **/race-*.err
 **/race-*.rc
