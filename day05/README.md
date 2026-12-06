@@ -1,5 +1,9 @@
 # Jour 5 / Day 5 — *Rhythmic Factory* (l'usine rythmique)
 
+![Claudia à l'usine rythmique / Claudia at the Rhythmic Factory](viz/claudia-jour05.png)
+
+*🚂 Arrêt 5 du voyage de l'Avent de Claudia — « Rhythmic Factory » · Stop 5 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---

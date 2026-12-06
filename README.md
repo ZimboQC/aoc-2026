@@ -10,6 +10,10 @@ Chaque nuit, le train s'arrête dans le décor de l'énigme : [Claudia](https://
 | Jour 1 · Dusty Shed | Jour 2 · Fulminating Farmland | Jour 3 · Foggy Forest | Jour 4 · Perilous Pier |
 |:---:|:---:|:---:|:---:|
 | [![Jour 1](day01/viz/claudia-jour01.png)](day01/README.md) | [![Jour 2](day02/viz/claudia-jour02.png)](day02/README.md) | [![Jour 3](day03/viz/claudia-jour03.png)](day03/README.md) | [![Jour 4](day04/viz/claudia-jour04.png)](day04/README.md) |
+
+| Jour 5 · Rhythmic Factory |
+|:---:|
+| [![Jour 5](day05/viz/claudia-jour05.png)](day05/README.md) |
 <!-- tournee:fin -->
 
 
