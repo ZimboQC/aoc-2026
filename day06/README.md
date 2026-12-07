@@ -1,5 +1,9 @@
 # Jour 6 / Day 6 — *Obscured Airfield* (l'aérodrome dans le brouillard)
 
+![Claudia à l'aérodrome dans le brouillard / Claudia at the Obscured Airfield](viz/claudia-jour06.png)
+
+*🚂 Arrêt 6 du voyage de l'Avent de Claudia — « Obscured Airfield » · Stop 6 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---
