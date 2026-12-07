@@ -1,0 +1,9 @@
+C is at 10,20
+NOISE is between ZZ and C
+D is at 30,40
+M is between A and B
+SHOVEL is between C and M
+M is between C and D
+F is between A and B
+D is +20,+20 from C
+F is -3,+5 from X

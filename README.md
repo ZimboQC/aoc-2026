@@ -70,6 +70,7 @@ flowchart TD
 | 4 | Perilous Pier | ★★ | 2 (1 + 1, 0 refus) | 0 h 00 min 15 s | 0 h 00 min 28 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + regex à rétro-référence (perl), SQL (auto-jointure par clé primaire), awk | Assembleur : 0,61 ms écoulé, 0,52 ms CPU (médianes, processus complet) ; Java 10ᵉ sur 11 (27,52 ms), 299 µs en calcul seul (C : 252 µs) | Assembleur : 680 KiB RSS max | [day04/README.md](day04/README.md) |
 | 5 | Rhythmic Factory | ★★ | 2 (1 + 1, 0 refus) | 0 h 00 min 14 s | 0 h 00 min 22 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + SQL (CTE récursive en UNION), awk, jq | Assembleur : 0,78 ms écoulé, 0,68 ms CPU (médianes, processus complet) ; Java 7ᵉ sur 11 (27,69 ms), 463 µs en calcul seul (C : 409 µs, Rust : 302 µs) | Assembleur : 680 KiB RSS max | [day05/README.md](day05/README.md) |
 | 6 | Obscured Airfield | ★★ | 2 (1 + 1, 0 refus) | 0 h 00 min 13 s | 0 h 00 min 31 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + SQL (CTE récursives « tout droit »), awk | Assembleur : 0,41 ms écoulé, 0,34 ms CPU (médianes, processus complet) ; Java 9ᵉ sur 10 (31,39 ms), 100 µs en calcul seul, 3ᵉ (C : 68 µs, Rust : 97 µs) | Assembleur : 680 KiB RSS max | [day06/README.md](day06/README.md) |
+| 7 | Lava Flows | ★★ | 2 (1 + 1, 0 refus) | 0 h 00 min 14 s | 0 h 00 min 56 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + SQL (CTE récursive + trigger récursif : Gauss–Jordan), awk | Assembleur : 1,90 ms écoulé, 1,73 ms CPU (médianes, processus complet ; C à 2,09 ms, dans le bruit) ; Java 8ᵉ sur 10 (53,17 ms), 964 µs en calcul seul, 4ᵉ à égalité avec Go (C : 466 µs, Rust : 649 µs) | Assembleur : 1 408 KiB RSS max | [day07/README.md](day07/README.md) |
 
 ### Structure d'un jour
 
@@ -94,7 +95,7 @@ Comme Advent of Code le demande, **l'énoncé et les inputs ne sont pas publiés
 
 Les ports (COBOL, assembleur, C, Rust, Go, Java, JavaScript), les solutions « mauvais outil », les bancs d'essai, les visualisations et les comptes rendus sont aussi générés par l'IA. Le participant a choisi la méthode, les langages et les catégories visées.
 
-En phase B, l'agent fait aussi une révision critique de la solution soumise. Quand il trouve mieux, la version révisée devient `best.py` et la soumise reste à côté (jour 2 : `sol_a.py` soumise, `best.py` révisée ; jour 3 et jour 4 : `sol_a.py` et `sol2_a.py` soumises, `best.py` révisée ; jour 5 et jour 6 : `solve_a.py` soumise, `best.py` révisée). Les réponses ne changent pas, et rien n'est resoumis.
+En phase B, l'agent fait aussi une révision critique de la solution soumise. Quand il trouve mieux, la version révisée devient `best.py` et la soumise reste à côté (jour 2 : `sol_a.py` soumise, `best.py` révisée ; jour 3 et jour 4 : `sol_a.py` et `sol2_a.py` soumises, `best.py` révisée ; jour 5 et jour 6 : `solve_a.py` soumise, `best.py` révisée ; jour 7 : `solve_a.py` soumise pour la partie 1, `solve_b.py` pour la partie 2 en repli A/B, `best.py` révisée). Les réponses ne changent pas, et rien n'est resoumis.
 
 ---
 
@@ -149,6 +150,7 @@ flowchart TD
 | 4 | Perilous Pier | ★★ | 2 (1 + 1, 0 rejected) | 00:00:15 | 00:00:28 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + back-reference regex (perl), SQL (primary-key self-join), awk | Assembly: 0.61 ms wall, 0.52 ms CPU (medians, full process); Java 10th of 11 (27.52 ms), 299 µs compute only (C: 252 µs) | Assembly: 680 KiB max RSS | [day04/README.md](day04/README.md) |
 | 5 | Rhythmic Factory | ★★ | 2 (1 + 1, 0 rejected) | 00:00:14 | 00:00:22 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + SQL (recursive CTE with UNION), awk, jq | Assembly: 0.78 ms wall, 0.68 ms CPU (medians, full process); Java 7th of 11 (27.69 ms), 463 µs compute only (C: 409 µs, Rust: 302 µs) | Assembly: 680 KiB max RSS | [day05/README.md](day05/README.md) |
 | 6 | Obscured Airfield | ★★ | 2 (1 + 1, 0 rejected) | 00:00:13 | 00:00:31 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + SQL ("straight ahead" recursive CTEs), awk | Assembly: 0.41 ms wall, 0.34 ms CPU (medians, full process); Java 9th of 10 (31.39 ms), 100 µs compute only, 3rd (C: 68 µs, Rust: 97 µs) | Assembly: 680 KiB max RSS | [day06/README.md](day06/README.md) |
+| 7 | Lava Flows | ★★ | 2 (1 + 1, 0 rejected) | 00:00:14 | 00:00:56 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + SQL (recursive CTE + recursive trigger: Gauss–Jordan), awk | Assembly: 1.90 ms wall, 1.73 ms CPU (medians, full process; C at 2.09 ms, within noise); Java 8th of 10 (53.17 ms), 964 µs compute only, 4th, tied with Go (C: 466 µs, Rust: 649 µs) | Assembly: 1,408 KiB max RSS | [day07/README.md](day07/README.md) |
 
 ### Layout of a day
 
@@ -173,4 +175,4 @@ As Advent of Code requests, **the puzzle statement and the inputs are not publis
 
 The ports (COBOL, assembly, C, Rust, Go, Java, JavaScript), the "wrong tool" solutions, the benchmarks, the visualizations and the write-ups are also generated by the AI. The participant chose the method, the languages and the prize categories being targeted.
 
-In phase B, the agent also does a critical review of the submitted solution. When it finds something better, the revised version becomes `best.py` and the submitted one stays alongside (day 2: `sol_a.py` submitted, `best.py` revised; days 3 and 4: `sol_a.py` and `sol2_a.py` submitted, `best.py` revised; days 5 and 6: `solve_a.py` submitted, `best.py` revised). The answers don't change, and nothing is resubmitted.
+In phase B, the agent also does a critical review of the submitted solution. When it finds something better, the revised version becomes `best.py` and the submitted one stays alongside (day 2: `sol_a.py` submitted, `best.py` revised; days 3 and 4: `sol_a.py` and `sol2_a.py` submitted, `best.py` revised; days 5 and 6: `solve_a.py` submitted, `best.py` revised; day 7: `solve_a.py` submitted for part 1, `solve_b.py` for part 2 in the A/B fallback, `best.py` revised). The answers don't change, and nothing is resubmitted.
