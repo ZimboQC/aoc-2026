@@ -39,3 +39,4 @@ tools/test_aoc_fast.py
 **/race-*.rc
 **/race-*.pid
 **/race-verify-*.txt
+tools/dualrun.py

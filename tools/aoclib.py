@@ -30,8 +30,8 @@ GROS OUTILS (hors stdlib ; les importer à la demande, pas depuis ce module)
   scipy     Optimisation linéaire / entière (linprog, milp), FFT, plus proches voisins.
             from scipy.optimize import linprog; linprog(c=[-1,-1], A_ub=[[1,1]], b_ub=[5], bounds=(0,None), method='highs')
   pypy3     Boucles Python pures (force brute, DP) : souvent 10–30× plus rapide que python3.
-            Première ligne de solve_b.py : #!pypy  (aoc_fast lance pypy3, et retombe sur python3 si pypy3 ou un import manque).
-            Ici z3, networkx, sympy et aoclib tournent sous pypy3 ; scipy/numpy, non.
+            Première ligne de solve_a.py / solve_b.py : #!pypy (déjà dans le gabarit) : aoc_fast lance python3 ET pypy3 en parallèle, le premier fini gagne ;
+            python3 seul si pypy3 manque ou si le script importe numpy, scipy, z3, sympy ou networkx (absents de pypy3 ici) ; aoclib et la stdlib tournent sous pypy3.
 """
 import re
 import sys
