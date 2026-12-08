@@ -1,5 +1,9 @@
 # Jour 7 / Day 7 — *Lava Flows* (les coulées de lave)
 
+![Claudia aux coulées de lave / Claudia at the Lava Flows](viz/claudia-jour07.png)
+
+*🚂 Arrêt 7 du voyage de l'Avent de Claudia — « Lava Flows » · Stop 7 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---

@@ -11,9 +11,9 @@ Chaque nuit, le train s'arrête dans le décor de l'énigme : [Claudia](https://
 |:---:|:---:|:---:|:---:|
 | [![Jour 1](day01/viz/claudia-jour01.png)](day01/README.md) | [![Jour 2](day02/viz/claudia-jour02.png)](day02/README.md) | [![Jour 3](day03/viz/claudia-jour03.png)](day03/README.md) | [![Jour 4](day04/viz/claudia-jour04.png)](day04/README.md) |
 
-| Jour 5 · Rhythmic Factory | Jour 6 · Obscured Airfield |
-|:---:|:---:|
-| [![Jour 5](day05/viz/claudia-jour05.png)](day05/README.md) | [![Jour 6](day06/viz/claudia-jour06.png)](day06/README.md) |
+| Jour 5 · Rhythmic Factory | Jour 6 · Obscured Airfield | Jour 7 · Lava Flows |
+|:---:|:---:|:---:|
+| [![Jour 5](day05/viz/claudia-jour05.png)](day05/README.md) | [![Jour 6](day06/viz/claudia-jour06.png)](day06/README.md) | [![Jour 7](day07/viz/claudia-jour07.png)](day07/README.md) |
 <!-- tournee:fin -->
 
 
