@@ -1,0 +1,3 @@
+Seed: xy
+Password start: 1
+Password length: 40

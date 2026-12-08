@@ -31,7 +31,7 @@ Chaque nuit, le train s'arrête dans le décor de l'énigme : [Claudia](https://
 
 - **Réveil à 23 h 50** (heure de Toronto), la veille : la routine vérifie que le cookie AoC est encore valide, que les outils sont prêts et que GitHub répond.
 - **Attente de minuit :** elle recharge la page du jour aux quelques secondes jusqu'à ce que l'énigme sorte.
-- **Les étoiles d'abord, vite :** l'exemple et sa réponse sont **extraits automatiquement** de l'énoncé ; une solution Python directe doit les retrouver. En **mode solo**, elle est soumise dès que les **garde-fous** passent (exemple vérifié, réponse plausible, extraction fiable) ; sinon, **repli en course A/B** : une deuxième solution indépendante, et on ne soumet que si les deux s'entendent. La partie 2 est enchaînée tout de suite.
+- **Les étoiles d'abord, vite :** l'exemple et sa réponse sont **extraits automatiquement** de l'énoncé, avec un niveau de confiance ; une solution Python directe doit les retrouver. Le code est écrit dans un gabarit et lancé **en un seul appel** (`go`), sous **python3 et pypy3 en parallèle** (le premier fini gagne). En **mode solo**, elle est soumise dès que les **garde-fous** passent (exemple vérifié, réponse plausible, extraction fiable) ; sinon, **repli en course A/B** : une deuxième solution indépendante, et on ne soumet que si les deux s'entendent. La partie 2 est enchaînée tout de suite.
 - **Soumission automatique** sous le compte du participant.
 - **Publication sur GitHub avec un jour de décalage :** le jour N est commité tout de suite, mais n'est poussé qu'après minuit le lendemain, pour ne rien publier le jour même du casse-tête.
 - **Phase B**, une fois les étoiles en poche : ports (COBOL, assembleur, C, Rust, Go, Java, JavaScript), solutions « mauvais outil, bonne réponse », visualisation, mesures de temps / CPU / mémoire, et le README bilingue du jour.
@@ -40,13 +40,14 @@ Chaque nuit, le train s'arrête dans le décor de l'énigme : [Claudia](https://
 ```mermaid
 flowchart TD
     A([23 h 50, heure de Toronto<br/>réveil et vérifications]) --> S[Synchro de l'horloge<br/>avec le serveur AoC]
-    S --> B[Départ visé :<br/>minuit serveur + 0,3 s]
+    S --> B[Départ visé :<br/>minuit serveur pile]
     B --> C[Énoncé et input<br/>en main dès la sortie]
-    C --> X[Extraction automatique<br/>de l'exemple et de sa réponse]
-    X --> D1[Solveur A : Python direct<br/>validé sur l'exemple]
+    C --> X[Extraction automatique<br/>de l'exemple et de sa réponse<br/>avec un niveau de confiance]
+    X --> W[Écriture du code et lancement<br/>en un seul appel : go]
+    W --> D1[Solveur A : Python direct<br/>python3 et pypy3 en parallèle,<br/>validé sur l'exemple]
     D1 --> GF{Mode solo :<br/>garde-fous OK ?<br/>exemple, plausibilité,<br/>extraction fiable}
     GF -- oui --> H[Soumission automatique<br/>réponse de A]
-    GF -- non --> R[Repli : course A/B<br/>solveur B indépendant,<br/>souvent pypy]
+    GF -- non --> R[Repli : course A/B<br/>solveur B indépendant,<br/>python3 et pypy3 aussi]
     R --> F{Même réponse<br/>sur l'input ?}
     F -- non --> G[Trouver la cause<br/>et corriger] --> F
     F -- oui --> H
@@ -71,6 +72,7 @@ flowchart TD
 | 5 | Rhythmic Factory | ★★ | 2 (1 + 1, 0 refus) | 0 h 00 min 14 s | 0 h 00 min 22 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + SQL (CTE récursive en UNION), awk, jq | Assembleur : 0,78 ms écoulé, 0,68 ms CPU (médianes, processus complet) ; Java 7ᵉ sur 11 (27,69 ms), 463 µs en calcul seul (C : 409 µs, Rust : 302 µs) | Assembleur : 680 KiB RSS max | [day05/README.md](day05/README.md) |
 | 6 | Obscured Airfield | ★★ | 2 (1 + 1, 0 refus) | 0 h 00 min 13 s | 0 h 00 min 31 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + SQL (CTE récursives « tout droit »), awk | Assembleur : 0,41 ms écoulé, 0,34 ms CPU (médianes, processus complet) ; Java 9ᵉ sur 10 (31,39 ms), 100 µs en calcul seul, 3ᵉ (C : 68 µs, Rust : 97 µs) | Assembleur : 680 KiB RSS max | [day06/README.md](day06/README.md) |
 | 7 | Lava Flows | ★★ | 2 (1 + 1, 0 refus) | 0 h 00 min 14 s | 0 h 00 min 56 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + SQL (CTE récursive + trigger récursif : Gauss–Jordan), awk | Assembleur : 1,90 ms écoulé, 1,73 ms CPU (médianes, processus complet ; C à 2,09 ms, dans le bruit) ; Java 8ᵉ sur 10 (53,17 ms), 964 µs en calcul seul, 4ᵉ à égalité avec Go (C : 466 µs, Rust : 649 µs) | Assembleur : 1 408 KiB RSS max | [day07/README.md](day07/README.md) |
+| 8 | Word Pass | ★★ | 2 (1 + 1, 0 refus) | 0 h 00 min 08 s | 0 h 00 min 19 s | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **assembleur x86-64** + SQL (CTE récursive : un état de remontée par ligne), awk | Assembleur : 0,28 ms écoulé, 0,20 ms CPU (médianes, processus complet ; C à 0,60 ms) ; Java 10ᵉ sur 11 (29,13 ms), 1,31 µs en calcul seul, à égalité avec Rust et Go (C : 0,96 µs) | Assembleur : 688 KiB RSS max | [day08/README.md](day08/README.md) |
 
 ### Structure d'un jour
 
@@ -95,7 +97,7 @@ Comme Advent of Code le demande, **l'énoncé et les inputs ne sont pas publiés
 
 Les ports (COBOL, assembleur, C, Rust, Go, Java, JavaScript), les solutions « mauvais outil », les bancs d'essai, les visualisations et les comptes rendus sont aussi générés par l'IA. Le participant a choisi la méthode, les langages et les catégories visées.
 
-En phase B, l'agent fait aussi une révision critique de la solution soumise. Quand il trouve mieux, la version révisée devient `best.py` et la soumise reste à côté (jour 2 : `sol_a.py` soumise, `best.py` révisée ; jour 3 et jour 4 : `sol_a.py` et `sol2_a.py` soumises, `best.py` révisée ; jour 5 et jour 6 : `solve_a.py` soumise, `best.py` révisée ; jour 7 : `solve_a.py` soumise pour la partie 1, `solve_b.py` pour la partie 2 en repli A/B, `best.py` révisée). Les réponses ne changent pas, et rien n'est resoumis.
+En phase B, l'agent fait aussi une révision critique de la solution soumise. Quand il trouve mieux, la version révisée devient `best.py` et la soumise reste à côté (jour 2 : `sol_a.py` soumise, `best.py` révisée ; jour 3 et jour 4 : `sol_a.py` et `sol2_a.py` soumises, `best.py` révisée ; jour 5 et jour 6 : `solve_a.py` soumise, `best.py` révisée ; jour 7 : `solve_a.py` soumise pour la partie 1, `solve_b.py` pour la partie 2 en repli A/B, `best.py` révisée ; jour 8 : `solve_a.py` soumise pour les deux parties, confirmée par `solve_b.py` en partie 2, `best.py` révisée). Les réponses ne changent pas, et rien n'est resoumis.
 
 ---
 
@@ -111,7 +113,7 @@ En phase B, l'agent fait aussi une révision critique de la solution soumise. Qu
 
 - **Wake-up at 23:50** (America/Toronto), the evening before: the routine checks that the AoC cookie is still valid, that the tools are ready and that GitHub responds.
 - **Wait for midnight:** it reloads the day's page every few seconds until the puzzle appears.
-- **Stars first, quickly:** the example and its answer are **extracted automatically** from the statement; a straightforward Python solution must reproduce them. In **solo mode**, it is submitted as soon as the **guardrails** pass (example checked, plausible answer, reliable extraction); otherwise it **falls back to an A/B race**: a second independent solution, and nothing is submitted unless both agree. Part 2 is chained right after.
+- **Stars first, quickly:** the example and its answer are **extracted automatically** from the statement, with a confidence level; a straightforward Python solution must reproduce them. The code is written into a template and launched **in a single call** (`go`), under **python3 and pypy3 in parallel** (first to finish wins). In **solo mode**, it is submitted as soon as the **guardrails** pass (example checked, plausible answer, reliable extraction); otherwise it **falls back to an A/B race**: a second independent solution, and nothing is submitted unless both agree. Part 2 is chained right after.
 - **Automatic submission** under the participant's account.
 - **GitHub publication with a one-day delay:** day N is committed right away, but is only pushed after midnight the following day, so that complete solutions are never published on the puzzle's own day.
 - **Phase B**, once the stars are secured: ports (COBOL, assembly, C, Rust, Go, Java, JavaScript), "wrong tool, right answer" solutions, visualization, wall / CPU / memory measurements, and the day's bilingual README.
@@ -120,13 +122,14 @@ En phase B, l'agent fait aussi une révision critique de la solution soumise. Qu
 ```mermaid
 flowchart TD
     A([23:50 America/Toronto<br/>wake-up and checks]) --> S[Clock sync<br/>with the AoC server]
-    S --> B[Planned start:<br/>server midnight + 0.3 s]
+    S --> B[Planned start:<br/>server midnight sharp]
     B --> C[Statement and input<br/>downloaded on release]
-    C --> X[Automatic extraction<br/>of the example and its answer]
-    X --> D1[Solver A: direct Python<br/>validated on the example]
+    C --> X[Automatic extraction<br/>of the example and its answer<br/>with a confidence level]
+    X --> W[Code written and launched<br/>in a single call: go]
+    W --> D1[Solver A: direct Python<br/>python3 and pypy3 in parallel,<br/>validated on the example]
     D1 --> GF{Solo mode:<br/>guardrails OK?<br/>example, plausibility,<br/>reliable extraction}
     GF -- yes --> H[Automatic submission<br/>A's answer]
-    GF -- no --> R[Fallback: A/B race<br/>independent solver B,<br/>often pypy]
+    GF -- no --> R[Fallback: A/B race<br/>independent solver B,<br/>python3 and pypy3 too]
     R --> F{Same answer<br/>on the input?}
     F -- no --> G[Find the cause<br/>and fix] --> F
     F -- yes --> H
@@ -151,6 +154,7 @@ flowchart TD
 | 5 | Rhythmic Factory | ★★ | 2 (1 + 1, 0 rejected) | 00:00:14 | 00:00:22 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + SQL (recursive CTE with UNION), awk, jq | Assembly: 0.78 ms wall, 0.68 ms CPU (medians, full process); Java 7th of 11 (27.69 ms), 463 µs compute only (C: 409 µs, Rust: 302 µs) | Assembly: 680 KiB max RSS | [day05/README.md](day05/README.md) |
 | 6 | Obscured Airfield | ★★ | 2 (1 + 1, 0 rejected) | 00:00:13 | 00:00:31 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + SQL ("straight ahead" recursive CTEs), awk | Assembly: 0.41 ms wall, 0.34 ms CPU (medians, full process); Java 9th of 10 (31.39 ms), 100 µs compute only, 3rd (C: 68 µs, Rust: 97 µs) | Assembly: 680 KiB max RSS | [day06/README.md](day06/README.md) |
 | 7 | Lava Flows | ★★ | 2 (1 + 1, 0 rejected) | 00:00:14 | 00:00:56 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + SQL (recursive CTE + recursive trigger: Gauss–Jordan), awk | Assembly: 1.90 ms wall, 1.73 ms CPU (medians, full process; C at 2.09 ms, within noise); Java 8th of 10 (53.17 ms), 964 µs compute only, 4th, tied with Go (C: 466 µs, Rust: 649 µs) | Assembly: 1,408 KiB max RSS | [day07/README.md](day07/README.md) |
+| 8 | Word Pass | ★★ | 2 (1 + 1, 0 rejected) | 00:00:08 | 00:00:19 | Python, C, Rust, Go, Java, JavaScript, **COBOL**, **x86-64 assembly** + SQL (recursive CTE: one walk-back state per row), awk | Assembly: 0.28 ms wall, 0.20 ms CPU (medians, full process; C at 0.60 ms); Java 10th of 11 (29.13 ms), 1.31 µs compute only, tied with Rust and Go (C: 0.96 µs) | Assembly: 688 KiB max RSS | [day08/README.md](day08/README.md) |
 
 ### Layout of a day
 
@@ -175,4 +179,4 @@ As Advent of Code requests, **the puzzle statement and the inputs are not publis
 
 The ports (COBOL, assembly, C, Rust, Go, Java, JavaScript), the "wrong tool" solutions, the benchmarks, the visualizations and the write-ups are also generated by the AI. The participant chose the method, the languages and the prize categories being targeted.
 
-In phase B, the agent also does a critical review of the submitted solution. When it finds something better, the revised version becomes `best.py` and the submitted one stays alongside (day 2: `sol_a.py` submitted, `best.py` revised; days 3 and 4: `sol_a.py` and `sol2_a.py` submitted, `best.py` revised; days 5 and 6: `solve_a.py` submitted, `best.py` revised; day 7: `solve_a.py` submitted for part 1, `solve_b.py` for part 2 in the A/B fallback, `best.py` revised). The answers don't change, and nothing is resubmitted.
+In phase B, the agent also does a critical review of the submitted solution. When it finds something better, the revised version becomes `best.py` and the submitted one stays alongside (day 2: `sol_a.py` submitted, `best.py` revised; days 3 and 4: `sol_a.py` and `sol2_a.py` submitted, `best.py` revised; days 5 and 6: `solve_a.py` submitted, `best.py` revised; day 7: `solve_a.py` submitted for part 1, `solve_b.py` for part 2 in the A/B fallback, `best.py` revised; day 8: `solve_a.py` submitted for both parts, confirmed by `solve_b.py` in part 2, `best.py` revised). The answers don't change, and nothing is resubmitted.

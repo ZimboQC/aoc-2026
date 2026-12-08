@@ -38,5 +38,6 @@ tools/test_aoc_fast.py
 **/race-*.err
 **/race-*.rc
 **/race-*.pid
+**/race-*.win
 **/race-verify-*.txt
 tools/dualrun.py
