@@ -1,0 +1,52 @@
+# Jour 9 — journal
+
+- 2026-12-08 23:59:12.543 EST — wait : jour 9, cible 2026-12-09 00:00:00.000
+- 2026-12-08 23:59:17.161 EST — horloge : serveur - local = -11 ms (± 70 ms, RTT 30 ms, 12 mesures)
+- 2026-12-08 23:59:38.745 EST — re-synchro : +34 ms (± 70 ms)
+- 2026-12-08 23:59:38.746 EST — départ visé à 23:59:59.965 EST (heure locale), soit minuit serveur + 0.00 s
+- 2026-12-08 23:59:59.966 EST — début des essais (T+0.000 s serveur)
+- 2026-12-09 00:00:00.076 EST — essai 1 : HTTP 200
+- 2026-12-09 00:00:00.076 EST — énoncé disponible (HTTP 200) à T+0.111 s serveur, essai 1, 104 ms après le début des essais
+- 2026-12-09 00:00:00.079 EST — puzzle.md écrit (1 partie(s) visible(s), 5257 car.)
+- 2026-12-09 00:00:00.080 EST — extraction automatique : partie 1 confiance basse, attendu 1853455 (1 ms)
+- 2026-12-09 00:00:00.115 EST — input.txt reçu à T+0.150 s serveur (input téléchargé)
+- 2026-12-09 00:00:00.116 EST — affiché : énoncé + input, 40 ms après la réception de la page ; T+0.151 s serveur ; total depuis la commande 47.6 s
+- 2026-12-09 00:00:34.667 EST — go : 37 ligne(s) insérée(s) dans solve_a.py (bloc CODE 1), compilation OK (2 ms)
+- 2026-12-09 00:00:34.740 EST — go : 37 ligne(s) insérée(s) dans solve_b.py (bloc CODE 1), compilation OK (2 ms)
+- 2026-12-09 00:00:34.742 EST — solve_a : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-09 00:00:34.745 EST — solve_b : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-09 00:00:34.746 EST — course niveau 1 : solveurs a,b lancés (grâce 5 s, soumission réelle)
+- 2026-12-09 00:00:34.874 EST — solveur B HORS COURSE (0.13 s) : code 1, AssertionError: exemple partie 1 : obtenu 290521, attendu 1853455 | [pypy3 aussi en échec] AssertionError: exemple partie 1 : obtenu 290521, attendu 1853455
+- 2026-12-09 00:00:34.876 EST — solveur A HORS COURSE (0.14 s) : code 1, AssertionError: exemple partie 1 : obtenu 290521, attendu 1853455 | [pypy3 aussi en échec] AssertionError: exemple partie 1 : obtenu 290521, attendu 1853455
+- 2026-12-09 00:00:34.876 EST — TOUS les solveurs ont échoué : rien à soumettre
+- 2026-12-09 00:00:40.641 EST — solve_a : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-09 00:00:40.644 EST — solve_b : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-09 00:00:40.645 EST — course niveau 1 : solveurs a,b lancés (grâce 5 s, soumission réelle)
+- 2026-12-09 00:00:40.890 EST — solveur A a fini en 0.25 s : 7976009703
+- 2026-12-09 00:00:40.890 EST — solveur A : interpréteur gagnant = python3 229 ms
+- 2026-12-09 00:00:40.890 EST — A a fini seul : attente de l'autre solveur jusqu'à 5 s
+- 2026-12-09 00:00:41.120 EST — solveur B a fini en 0.48 s : 7976009703
+- 2026-12-09 00:00:41.120 EST — solveur B : interpréteur gagnant = python3 456 ms
+- 2026-12-09 00:00:41.120 EST — les deux solveurs concordent : 7976009703
+- 2026-12-09 00:00:41.120 EST — soumission : gagnant A (les deux concordent), réponse 7976009703, 0.48 s après le lancement
+- 2026-12-09 00:00:41.121 EST — POST niveau 1 réponse 7976009703 (solveur A), tentative 1
+- 2026-12-09 00:00:41.265 EST — verdict (143 ms, HTTP 200) : right — That's the right answer! You are one gold star closer to collecting the present supplies. [Continue to Part Two]
+- 2026-12-09 00:00:41.265 EST — ÉTOILE niveau 1 (réponse 7976009703, solveur A)
+- 2026-12-09 00:00:41.293 EST — partie 2 chargée et affichée 29 ms après le verdict ; puzzle.md mis à jour
+- 2026-12-09 00:01:19.001 EST — go : 53 ligne(s) insérée(s) dans solve_a.py (bloc CODE 2), compilation OK (3 ms)
+- 2026-12-09 00:01:19.078 EST — go : 51 ligne(s) insérée(s) dans solve_b.py (bloc CODE 2), compilation OK (3 ms)
+- 2026-12-09 00:01:19.081 EST — solve_a : #!pypy mais z3 absent(s) de pypy3 : python3 seul
+- 2026-12-09 00:01:19.084 EST — solve_b : #!pypy mais numpy, scipy absent(s) de pypy3 : python3 seul
+- 2026-12-09 00:01:19.086 EST — course niveau 2 : solveurs a,b lancés (grâce 5 s, soumission réelle)
+- 2026-12-09 00:01:19.260 EST — solveur B HORS COURSE (0.18 s) : code 1, from scipy.optimize import milp, LinearConstraint, Bounds | ModuleNotFoundError: No module named 'scipy'
+- 2026-12-09 00:01:23.841 EST — solveur A a fini en 4.76 s : 8752893467
+- 2026-12-09 00:01:23.841 EST — soumission : gagnant A (seul solveur valide), réponse 8752893467, 4.76 s après le lancement
+- 2026-12-09 00:01:23.841 EST — POST niveau 2 réponse 8752893467 (solveur A), tentative 1
+- 2026-12-09 00:01:23.972 EST — verdict (130 ms, HTTP 200) : right — That's the right answer! You are one gold star closer to collecting the present supplies. You have completed Day 9! You can [Share] this vic
+- 2026-12-09 00:01:23.972 EST — ÉTOILE niveau 2 (réponse 8752893467, solveur A) — jour complété
+
+## Écart minuit → étoiles (ajouté en phase B)
+
+- ★1 : 00:00:41.265 EST, soit **41,3 s après minuit** (premier lancement à 00:00:34.7 refusé par l'assertion d'exemple : EXPECT[1] extrait = 1853455, celui du grand exemple ; corrigé à 290521, relancé à 00:00:40.6).
+- ★2 : 00:01:23.972 EST, soit **1 min 24,0 s après minuit** (B planté : scipy absent pour python3 ; A seul soumis après la grâce de 5 s).
+- Une tentative par partie, 0 mauvaise réponse.
