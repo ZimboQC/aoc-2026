@@ -1,5 +1,9 @@
 # Jour 8 / Day 8 — *Word Pass* (le mot de passe du col)
 
+![Claudia au col du mot de passe / Claudia at the Word Pass](viz/claudia-jour08.png)
+
+*🚂 Arrêt 8 du voyage de l'Avent de Claudia — « Word Pass » · Stop 8 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---
