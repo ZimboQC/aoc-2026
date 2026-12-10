@@ -1,0 +1,56 @@
+# Jour 10 — journal
+
+- 2026-12-09 23:52:11.202 EST — wait : jour 10, cible 2026-12-10 00:00:00.000
+- 2026-12-09 23:52:15.732 EST — horloge : serveur - local = -20 ms (± 28 ms, RTT 16 ms, 12 mesures)
+- 2026-12-09 23:59:38.828 EST — re-synchro : -49 ms (± 71 ms)
+- 2026-12-09 23:59:38.829 EST — départ visé à 00:00:00.048 EST (heure locale), soit minuit serveur + 0.00 s
+- 2026-12-10 00:00:00.048 EST — début des essais (T+0.000 s serveur)
+- 2026-12-10 00:00:00.141 EST — essai 1 : HTTP 200
+- 2026-12-10 00:00:00.141 EST — énoncé disponible (HTTP 200) à T+0.092 s serveur, essai 1, 90 ms après le début des essais
+- 2026-12-10 00:00:00.143 EST — puzzle.md écrit (1 partie(s) visible(s), 3445 car.)
+- 2026-12-10 00:00:00.144 EST — extraction automatique : partie 1 confiance basse, attendu 48384 (1 ms)
+- 2026-12-10 00:00:00.146 EST — input.txt reçu à T+0.098 s serveur (input téléchargé)
+- 2026-12-10 00:00:00.147 EST — affiché : énoncé + input, 6 ms après la réception de la page ; T+0.099 s serveur ; total depuis la commande 468.9 s
+- 2026-12-10 00:00:15.323 EST — go : 25 ligne(s) insérée(s) dans solve_a.py (bloc CODE 1), compilation OK (2 ms)
+- 2026-12-10 00:00:15.345 EST — go : ok : jumelage validé par exécution : EXPECT[1] = 48384 (exemple 1/1 ; avant : 48384, confiance BASSE -> HAUTE)
+- 2026-12-10 00:00:15.414 EST — go : 14 ligne(s) insérée(s) dans solve_b.py (bloc CODE 1), compilation OK (1 ms)
+- 2026-12-10 00:00:15.415 EST — solve_a : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-10 00:00:15.417 EST — solve_b : #!pypy mais numpy, scipy absent(s) de pypy3 : python3 seul
+- 2026-12-10 00:00:15.418 EST — course niveau 1 : solveurs a,b lancés (grâce 5 s, soumission réelle)
+- 2026-12-10 00:00:15.453 EST — solveur A a fini en 0.04 s : 57388498944
+- 2026-12-10 00:00:15.453 EST — solveur A : interpréteur gagnant = python3 24 ms
+- 2026-12-10 00:00:15.453 EST — A a fini seul : attente de l'autre solveur jusqu'à 5 s
+- 2026-12-10 00:00:16.385 EST — solveur B a fini en 0.97 s : 57388498944
+- 2026-12-10 00:00:16.385 EST — les deux solveurs concordent : 57388498944
+- 2026-12-10 00:00:16.385 EST — soumission : gagnant A (les deux concordent), réponse 57388498944, 0.97 s après le lancement
+- 2026-12-10 00:00:16.385 EST — POST niveau 1 réponse 57388498944 (solveur A), tentative 1
+- 2026-12-10 00:00:16.524 EST — verdict (138 ms, HTTP 200) : right — That's the right answer! You are one gold star closer to collecting the present supplies. [Continue to Part Two]
+- 2026-12-10 00:00:16.524 EST — ÉTOILE niveau 1 (réponse 57388498944, solveur A)
+- 2026-12-10 00:00:16.557 EST — partie 2 chargée et affichée 32 ms après le verdict ; puzzle.md mis à jour
+- 2026-12-10 00:00:40.330 EST — go : 19 ligne(s) insérée(s) dans solve_a.py (bloc CODE 2), compilation OK (2 ms) ; le bloc redéfinit EXAMPLE2, EXPECT : le garde-fou (c) refusera le solo si cela diffère de l'extraction
+- 2026-12-10 00:00:40.409 EST — go : 17 ligne(s) insérée(s) dans solve_b.py (bloc CODE 2), compilation OK (2 ms) ; le bloc redéfinit EXAMPLE2, EXPECT : le garde-fou (c) refusera le solo si cela diffère de l'extraction
+- 2026-12-10 00:00:40.411 EST — solve_a : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-10 00:00:40.413 EST — solve_b : #!pypy mais numpy, scipy absent(s) de pypy3 : python3 seul
+- 2026-12-10 00:00:40.415 EST — course niveau 2 : solveurs a,b lancés (grâce 5 s, soumission réelle)
+- 2026-12-10 00:06:53.501 EST — solveur B HORS COURSE (373.09 s) : code 137, Killed
+- 2026-12-10 00:07:19.127 EST — go : 31 ligne(s) insérée(s) dans solve_a.py (bloc CODE 2), compilation OK (3 ms) ; le bloc redéfinit EXAMPLE2, EXPECT : le garde-fou (c) refusera le solo si cela diffère de l'extraction
+- 2026-12-10 00:11:45.370 EST — go : 63 ligne(s) insérée(s) dans solve_a.py (bloc CODE 2), compilation OK (3 ms) ; le bloc redéfinit EXAMPLE2, EXPECT : le garde-fou (c) refusera le solo si cela diffère de l'extraction
+- 2026-12-10 00:11:45.441 EST — go : 64 ligne(s) insérée(s) dans solve_b.py (bloc CODE 2), compilation OK (3 ms) ; le bloc redéfinit EXAMPLE2, EXPECT : le garde-fou (c) refusera le solo si cela diffère de l'extraction
+- 2026-12-10 00:11:45.443 EST — solve_a : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-10 00:11:45.447 EST — solve_b : #!pypy mais numpy, scipy absent(s) de pypy3 : python3 seul
+- 2026-12-10 00:11:45.447 EST — course niveau 2 : solveurs a,b lancés (grâce 5 s, soumission réelle)
+- 2026-12-10 00:11:49.919 EST — solveur B a fini en 4.48 s : 1097652175
+- 2026-12-10 00:11:49.919 EST — B a fini seul : attente de l'autre solveur jusqu'à 5 s
+- 2026-12-10 00:11:52.923 EST — solveur A a fini en 7.48 s : 1097652175
+- 2026-12-10 00:11:52.923 EST — solveur A : interpréteur gagnant = pypy3 7463 ms
+- 2026-12-10 00:11:52.923 EST — les deux solveurs concordent : 1097652175
+- 2026-12-10 00:11:52.924 EST — soumission : gagnant B (les deux concordent), réponse 1097652175, 7.48 s après le lancement
+- 2026-12-10 00:11:52.924 EST — POST niveau 2 réponse 1097652175 (solveur B), tentative 1
+- 2026-12-10 00:11:53.099 EST — verdict (174 ms, HTTP 200) : right — That's the right answer! You are one gold star closer to collecting the present supplies. You have completed Day 10! You can [Share] this vi
+- 2026-12-10 00:11:53.099 EST — ÉTOILE niveau 2 (réponse 1097652175, solveur B) — jour complété
+
+## Écart minuit → étoiles (ajouté en phase B)
+
+- ★1 : 00:00:16.524 EST, soit **16,5 s après minuit** (A fini en 0,04 s, B en 0,97 s, concordants ; jumelage de l'exemple validé par exécution : confiance basse → haute).
+- ★2 : 00:11:53.099 EST, soit **11 min 53,1 s après minuit** (les premiers solveurs de la partie 2, lancés à 00:00:40, n'ont rien rendu : B tué à 373 s, code 137 ; A réécrit à 00:07 puis à 00:11 ; B fini en 4,48 s, A en 7,48 s, concordants).
+- Une tentative par partie, 0 mauvaise réponse.

@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "when": "2026-12-10T05:45:35-05:00",
+    "tz_label": "America/Toronto",
+    "nproc": 8,
+    "load_before": [
+      0.65869140625,
+      1.0322265625,
+      1.03466796875
+    ],
+    "load_after": [
+      1.3642578125,
+      1.2646484375,
+      1.13623046875
+    ],
+    "rounds": 7,
+    "per_round": 10,
+    "n_run": 70,
+    "wall": "CLOCK_MONOTONIC autour du fork/exec/wait4 d un petit superviseur C (bench/rusage_wrap.c) : processus cible seul, hors harnais Python",
+    "cpu": "ru_utime + ru_stime du processus cible, via wait4 dans le superviseur C",
+    "max_rss": "ru_maxrss du processus cible (KiB, Linux), via wait4 dans le superviseur C ; un wait4 depuis Python gonfle ce chiffre (clone de l interpréteur avant exec)",
+    "inner": "fichier déjà lu en mémoire ; découpage des 5 régions + compartiments des robots + partie 1 (BFS + affectation) + partie 2 (tables de paires, A* sur l'état joint) + les deux produits ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse",
+    "inner_warmup": 30,
+    "inner_n": 100,
+    "inner_iters_override": {
+      "Python (best.py)": {
+        "warmup": 2,
+        "n": 10
+      },
+      "Python (best.py, pypy3)": {
+        "warmup": 5,
+        "n": 20
+      }
+    },
+    "input_lines": 95,
+    "input_bytes": 6858
+  },
+  "versions": {
+    "C (gcc -O2)": "gcc (Debian 14.2.0-19) 14.2.0",
+    "Rust (rustc -O3)": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+    "Go (go build)": "go version go1.27.3 linux/amd64",
+    "Assembleur (NASM)": "NASM version 2.16.03 ; GNU ld (GNU Binutils for Debian) 2.44",
+    "COBOL (GnuCOBOL -O2)": "cobc (GnuCOBOL) 3.2.0",
+    "Java (javac)": "javac 21.0.13.1 ; openjdk version \"21.0.13.1\" 2026-11-17",
+    "JavaScript (Node)": "Node v24.22.3",
+    "Python (best.py)": "Python 3.13.5",
+    "Python (best.py, pypy3)": "Python 3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+    "SQL (sqlite3)": "sqlite3 3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)",
+    "awk": "mawk 1.3.4 20250131"
+  },
+  "flags": {
+    "C (gcc -O2)": "gcc -O2 (-lm)",
+    "Rust (rustc -O3)": "rustc -C opt-level=3",
+    "Go (go build)": "go build (GOFLAGS=-trimpath, GOCACHE vidé à chaque mesure de compilation)",
+    "Assembleur (NASM)": "nasm -f elf64 && ld (aucun libc, binaire statique)",
+    "COBOL (GnuCOBOL -O2)": "cobc -x -O2 -free",
+    "Java (javac)": "javac, puis java (flags JVM par défaut, mixed mode)",
+    "JavaScript (Node)": "node (flags par défaut)",
+    "Python (best.py)": "python3 (flags par défaut)",
+    "Python (best.py, pypy3)": "pypy3 (flags par défaut)",
+    "SQL (sqlite3)": "sqlite3 :memory: + .read (partie 1 seulement : CTE récursive « marche sans retour » depuis chaque robot, labyrinthes parfaits (arbres), puis affectation robots → abris par CTE récursive sur des masques)",
+    "awk": "awk -f (mawk), les deux parties : même A* que les ports (tableaux associatifs, états en doubles exacts < 2^53 ; bits de masque émulés par divisions)"
+  },
+  "build": {
+    "C (gcc -O2)": {
+      "min_ms": 198.24144099993646,
+      "median_ms": 204.44918400016832,
+      "max_ms": 206.3669359999949,
+      "n": 5
+    },
+    "Rust (rustc -O3)": {
+      "min_ms": 909.3179019996569,
+      "median_ms": 935.3254459997515,
+      "max_ms": 982.3722529999941,
+      "n": 5
+    },
+    "Go (go build)": {
+      "min_ms": 2584.639327000332,
+      "median_ms": 2791.3562620001358,
+      "max_ms": 2929.5141220000005,
+      "n": 5
+    },
+    "Assembleur (NASM)": {
+      "min_ms": 11.007247000179632,
+      "median_ms": 11.230834999878425,
+      "max_ms": 11.410436999995,
+      "n": 5
+    },
+    "COBOL (GnuCOBOL -O2)": {
+      "min_ms": 371.4858890002688,
+      "median_ms": 378.2098679998853,
+      "max_ms": 387.1823529998437,
+      "n": 5
+    },
+    "Java (javac)": {
+      "min_ms": 496.13699600013206,
+      "median_ms": 531.7935029997898,
+      "max_ms": 555.0848320003752,
+      "n": 5
+    }
+  },
+  "run": {
+    "C (gcc -O2)": {
+      "elapsed": {
+        "min_ms": 26.344548999999997,
+        "median_ms": 29.382004,
+        "max_ms": 38.459952,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 26.246,
+        "median_ms": 29.296,
+        "max_ms": 38.378,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 16880,
+        "median": 17000.0,
+        "max": 17140,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "Rust (rustc -O3)": {
+      "elapsed": {
+        "min_ms": 30.646462999999997,
+        "median_ms": 33.872757500000006,
+        "max_ms": 47.681714,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 30.563,
+        "median_ms": 33.777,
+        "max_ms": 47.58,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 16824,
+        "median": 16964.0,
+        "max": 17072,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "Go (go build)": {
+      "elapsed": {
+        "min_ms": 37.53321,
+        "median_ms": 43.95507,
+        "max_ms": 56.603944000000006,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 38.963,
+        "median_ms": 45.49699999999999,
+        "max_ms": 58.478,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 25936,
+        "median": 26320.0,
+        "max": 26832,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "Assembleur (NASM)": {
+      "elapsed": {
+        "min_ms": 29.063799000000003,
+        "median_ms": 33.1985935,
+        "max_ms": 48.963472,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 28.968,
+        "median_ms": 33.128,
+        "max_ms": 48.867,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 15360,
+        "median": 15360.0,
+        "max": 15360,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "COBOL (GnuCOBOL -O2)": {
+      "elapsed": {
+        "min_ms": 783.062237,
+        "median_ms": 796.7806455,
+        "max_ms": 878.925909,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 782.737,
+        "median_ms": 796.594,
+        "max_ms": 878.737,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 23632,
+        "median": 23848.0,
+        "max": 24000,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "Java (javac)": {
+      "elapsed": {
+        "min_ms": 156.505151,
+        "median_ms": 179.751693,
+        "max_ms": 274.272466,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 294.344,
+        "median_ms": 328.474,
+        "max_ms": 513.668,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 69004,
+        "median": 72420.0,
+        "max": 82468,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "JavaScript (Node)": {
+      "elapsed": {
+        "min_ms": 139.133361,
+        "median_ms": 163.0498585,
+        "max_ms": 192.12346499999998,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 195.959,
+        "median_ms": 256.77150000000006,
+        "max_ms": 308.56600000000003,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 74872,
+        "median": 79948.0,
+        "max": 82776,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "Python (best.py)": {
+      "elapsed": {
+        "min_ms": 492.6742,
+        "median_ms": 505.2308845,
+        "max_ms": 602.148806,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 492.508,
+        "median_ms": 505.08799999999997,
+        "max_ms": 602.015,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 29148,
+        "median": 29292.0,
+        "max": 29432,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "Python (best.py, pypy3)": {
+      "elapsed": {
+        "min_ms": 405.244014,
+        "median_ms": 465.888782,
+        "max_ms": 569.907556,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 405.09299999999996,
+        "median_ms": 465.731,
+        "max_ms": 569.638,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 243084,
+        "median": 243238.0,
+        "max": 243292,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "SQL (sqlite3)": {
+      "elapsed": {
+        "min_ms": 22.165244,
+        "median_ms": 22.920589500000002,
+        "max_ms": 29.244699999999998,
+        "n": 70
+      },
+      "cpu": {
+        "min_ms": 22.099,
+        "median_ms": 22.8465,
+        "max_ms": 29.178,
+        "n": 70
+      },
+      "max_rss_kib": {
+        "min": 6204,
+        "median": 6350.0,
+        "max": 6468,
+        "n": 70,
+        "unit": "KiB"
+      }
+    },
+    "awk": {
+      "elapsed": {
+        "min_ms": 3635.813022,
+        "median_ms": 3766.4638879999998,
+        "max_ms": 3953.688926,
+        "n": 28
+      },
+      "cpu": {
+        "min_ms": 3634.8940000000002,
+        "median_ms": 3765.196,
+        "max_ms": 3953.022,
+        "n": 28
+      },
+      "max_rss_kib": {
+        "min": 34568,
+        "median": 34716.0,
+        "max": 34852,
+        "n": 28,
+        "unit": "KiB"
+      }
+    }
+  },
+  "inner": {
+    "C (gcc -O2)": {
+      "median_us": 20784.737,
+      "min_us": 20657.73,
+      "max_us": 23945.515,
+      "mean_us": 20921.136,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; découpage des 5 régions + compartiments des robots + partie 1 (BFS + affectation) + partie 2 (tables de paires, A* sur l'état joint) + les deux produits ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Rust (rustc -O3)": {
+      "median_us": 24924.582,
+      "min_us": 24714.102,
+      "max_us": 28650.753,
+      "mean_us": 25021.55,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; découpage des 5 régions + compartiments des robots + partie 1 (BFS + affectation) + partie 2 (tables de paires, A* sur l'état joint) + les deux produits ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Go (go build)": {
+      "median_us": 26482.137,
+      "min_us": 26141.524,
+      "max_us": 31986.983,
+      "mean_us": 26990.539,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; découpage des 5 régions + compartiments des robots + partie 1 (BFS + affectation) + partie 2 (tables de paires, A* sur l'état joint) + les deux produits ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Java (javac)": {
+      "median_us": 31713.227,
+      "min_us": 30796.321,
+      "max_us": 46855.894,
+      "mean_us": 32727.119,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; découpage des 5 régions + compartiments des robots + partie 1 (BFS + affectation) + partie 2 (tables de paires, A* sur l'état joint) + les deux produits ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "JavaScript (Node)": {
+      "median_us": 80835.898,
+      "min_us": 77909.896,
+      "max_us": 116413.018,
+      "mean_us": 82339.324,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; découpage des 5 régions + compartiments des robots + partie 1 (BFS + affectation) + partie 2 (tables de paires, A* sur l'état joint) + les deux produits ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Python (best.py)": {
+      "median_us": 475256.452,
+      "min_us": 463995.098,
+      "max_us": 517658.39,
+      "mean_us": 478674.922,
+      "n": 10,
+      "warmup": 2,
+      "note": "fichier déjà lu en mémoire ; découpage des 5 régions + compartiments des robots + partie 1 (BFS + affectation) + partie 2 (tables de paires, A* sur l'état joint) + les deux produits ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Python (best.py, pypy3)": {
+      "median_us": 215652.751,
+      "min_us": 207016.085,
+      "max_us": 233011.185,
+      "mean_us": 216347.297,
+      "n": 20,
+      "warmup": 5,
+      "note": "fichier déjà lu en mémoire ; découpage des 5 régions + compartiments des robots + partie 1 (BFS + affectation) + partie 2 (tables de paires, A* sur l'état joint) + les deux produits ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    }
+  },
+  "inner_skipped": {
+    "Assembleur (NASM)": "horloge haute résolution à exposer sans libc (clock_gettime + tri), pas fait pour rester simple",
+    "COBOL (GnuCOBOL -O2)": "chronométrage nanoseconde mal commode en COBOL standard, pas fait pour rester simple",
+    "SQL (sqlite3)": "processus unique par requête, pas une boucle in-process du même calcul",
+    "awk": "pas ajouté : ce serait un autre programme que le script publié"
+  },
+  "errors": 0
+}
