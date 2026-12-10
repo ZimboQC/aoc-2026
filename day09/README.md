@@ -1,5 +1,9 @@
 # Jour 9 / Day 9 — *Peaceful Parlor* (le bar laitier paisible)
 
+![Claudia au bar laitier paisible / Claudia at the Peaceful Parlor](viz/claudia-jour09.png)
+
+*🚂 Arrêt 9 du voyage de l'Avent de Claudia — « Peaceful Parlor » · Stop 9 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---
