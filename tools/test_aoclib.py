@@ -93,4 +93,78 @@ class T(unittest.TestCase):
         p = os.path.join(root, "day01", "input.txt")
         if os.path.exists(p):
             c = Counter(ints(read(p))); self.assertEqual(sum(c.values()), 2008)
+class TAjouts(unittest.TestCase):
+    def test_astar_egale_dijkstra(self):
+        import random
+        rnd = random.Random(5)
+        for _ in range(30):
+            H, W = rnd.randint(2, 12), rnd.randint(2, 12); g = {(r, c): rnd.random() < 0.25 for r in range(H) for c in range(W)}; g[(0, 0)] = g[(H - 1, W - 1)] = False
+            cost = {p: rnd.randint(1, 5) for p in g}
+            nb = lambda p: [(q, cost[q]) for q in nb4(p) if q in g and not g[q]]
+            self.assertEqual(astar((0, 0), nb, lambda p: manh(p, (H - 1, W - 1)), (H - 1, W - 1)), dijkstra((0, 0), nb, (H - 1, W - 1)))
+        self.assertIsNone(astar(0, lambda u: [], lambda u: 0, 5)); self.assertEqual(astar([3, 0], lambda u: [(u + 1, 1)], lambda u: 0, lambda u: u == 4), 1)
+    def test_bitsets(self):
+        self.assertEqual(popcount(0b101101), 4); self.assertEqual(lowbit(12), 4); self.assertEqual(list(bits(0b10110)), [1, 2, 4])
+        self.assertEqual(tomask([0, 3]), 9); s = list(submasks(0b1011)); self.assertEqual(len(s), 8); self.assertEqual(s[0], 11); self.assertEqual(s[-1], 0); self.assertEqual(len(set(s)), 8)
+    def test_exact_cover(self):
+        rows = {"A": [1, 4, 7], "B": [1, 4], "C": [4, 5, 7], "D": [3, 5, 6], "E": [2, 3, 6, 7], "F": [2, 7]}   # exemple de Knuth
+        self.assertEqual([sorted(x) for x in exact_cover(rows)], [["B", "D", "F"]])
+        self.assertEqual(list(exact_cover({"a": [1], "b": [2]}, primary=[1, 2, 3])), [])
+        sols = [sorted(x) for x in exact_cover({"a": [1, "s"], "b": [2, "s"], "c": [1], "d": [2]}, primary=[1, 2])]   # "s" secondaire : au plus une fois
+        self.assertEqual(sorted(sols), [["a", "d"], ["b", "c"], ["c", "d"]])
+    def test_flot_et_couplage(self):
+        import random
+        rnd = random.Random(7)
+        for _ in range(40):
+            n = rnd.randint(2, 7); E = [(rnd.randrange(n), rnd.randrange(n), rnd.randint(0, 6)) for _ in range(rnd.randint(1, 14))]
+            E = [e for e in E if e[0] != e[1]]
+            v, S = maxflow(E, 0, n - 1)
+            best = None   # coupe minimale par force brute = flot max
+            for m in range(1 << n):
+                if m & 1 and not m >> (n - 1) & 1:
+                    c = sum(cp for a, b, cp in E if m >> a & 1 and not m >> b & 1); best = c if best is None else min(best, c)
+            self.assertEqual(v, best); self.assertIn(0, S); self.assertNotIn(n - 1, S)
+            self.assertEqual(sum(cp for a, b, cp in E if a in S and b not in S), v)
+            adj = {i: sorted({rnd.randrange(6) for _ in range(rnd.randint(0, 3))}) for i in range(rnd.randint(1, 6))}
+            M = bimatch(adj); self.assertEqual(len(set(M.values())), len(M)); self.assertTrue(all(M[u] in adj[u] for u in M))
+            fv, _ = maxflow([("s", ("L", u), 1) for u in adj] + [(("L", u), ("R", r), 1) for u in adj for r in adj[u]] + [(("R", r), "t", 1) for r in range(6)], "s", "t")
+            self.assertEqual(len(M), fv)
+    def test_memo_et_deep(self):
+        @memo
+        def f(n): return 0 if n == 0 else 1 + f(n - 1)
+        n = 3000 if sys.implementation.name == "pypy" else 100000   # pypy plafonne la pile autrement (dualrun : python3 prend alors le relais)
+        self.assertEqual(deep(f, n), n); self.assertEqual(len(f.cache), n + 1)
+        with self.assertRaises(ZeroDivisionError): deep(lambda: 1 // 0)
+    def test_formes(self):
+        L = shape_cells("#.\n#.\n##"); self.assertEqual(len(L), 4); self.assertEqual(len(variants(L)), 8); self.assertEqual(len(variants(L, flip=False)), 4)
+        self.assertEqual(len(variants(shape_cells("##\n##"))), 1); self.assertEqual(len(variants(shape_cells("###"))), 2)
+    def test_empaquetage_bornes_sures_coherentes_avec_l_exact(self):
+        import random
+        rnd = random.Random(11)
+        base = [shape_cells(t) for t in ("###\n#..\n#..", "##.\n.##\n...", "#.#\n###", "###\n.#.", "##\n#.", "####")]
+        for _ in range(250):
+            H, W = rnd.randint(2, 7), rnd.randint(2, 7); cnt = [rnd.randint(0, 2) if rnd.random() < 0.5 else 0 for _ in base]
+            b, how = pack_bounds(H, W, base, cnt); e = pack_exact(H, W, base, cnt)
+            self.assertIsNotNone(e)
+            if b is not None: self.assertEqual(b, e, (H, W, cnt, how))   # une borne sûre ne contredit JAMAIS la recherche exacte
+            self.assertEqual(e, self._ref(H, W, base, cnt), (H, W, cnt))
+    def _ref(self, H, W, shapes, cnt):   # juge indépendant : couverture exacte (pièces primaires, cases secondaires)
+        rows = {}
+        pieces = [(i, j) for i, k in enumerate(cnt) for j in range(k)]
+        for (i, j) in pieces:
+            for vi, v in enumerate(variants(shapes[i])):
+                h = max(r for r, _ in v) + 1; w = max(c for _, c in v) + 1
+                for r in range(H - h + 1):
+                    for c in range(W - w + 1): rows[(i, j, vi, r, c)] = [("p", i, j)] + [(r + a, c + b) for a, b in v]
+        if not pieces: return True
+        prim = [("p", i, j) for i, j in pieces]
+        if any(not any(x[0] == i and x[1] == j for x in rows) for i, j in pieces): return False
+        return next(exact_cover(rows, primary=prim), None) is not None
+    def test_pack_count_et_limite(self):
+        sh = [shape_cells("###\n#.#\n###")]
+        ok, und, how = pack_count([(3, 3, [1]), (3, 6, [2]), (3, 3, [2]), (6, 6, [4]), (5, 5, [2])], sh)
+        self.assertEqual((ok, und), (3, [])); self.assertEqual((how["aire"], how["exact"], how["cases"]), (1, 1, 3))   # 3x3 x2 : aire ; 5x5 x2 : aire 16 <= 25 mais exact = non
+        self.assertIsNone(pack_exact(9, 9, [shape_cells("##\n#.")], [27], limit=50))   # limite atteinte -> indécis, jamais une conclusion
+        self.assertEqual(pack_decide(9, 9, [shape_cells("##\n#.")], [27], limit=50), (None, "indécis"))
+
 if __name__ == "__main__": unittest.main(verbosity=1)

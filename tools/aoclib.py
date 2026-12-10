@@ -15,6 +15,11 @@ MATHS    gcd, lcm(*a), prod(it) | modinv(a,m) | crt([(r,m),...]) -> (x,M) | divi
          prefix2d(g) -> P (sommes préfixes 2D d'une grille de nombres) | rect_sum(P,r1,c1,r2,c2) somme du rectangle inclusif
          compress(vals,gap=False) -> (xs, idx) compression de coordonnées (gap=True : indices 2i+1, cases vides entre deux)
          count_paths(succ,s,t,via=()) nombre de chemins s->t dans un graphe orienté sans cycle (via : nœuds obligatoires)
+AJOUTS   astar(start,nbrs,h,goal) nbrs(u)->[(v,w)], h admissible -> dist ou None | exact_cover(rows,primary=None) Algorithm X, générateur de solutions
+         popcount(x) lowbit(x) bits(x) indices | tomask(idx) | submasks(m) de m à 0 | maxflow([(u,v,cap)],s,t) -> (valeur, côté s de la coupe)
+         bimatch({g:[d]}) couplage biparti max -> {g:d} | @memo (dict, sans plafond C) | deep(f,*args) grosse pile
+         shape_cells(txt) | variants(cells) | pack_bounds(H,W,shapes,counts) bornes SÛRES -> (True/False/None, méthode)
+         pack_exact(...) recherche exacte (None = limite) | pack_decide | pack_count([(H,W,counts)],shapes) -> (ok, indécis, méthodes) : soumettre seulement si indécis == []
 LISTES   ranges(s) intervalles « a-b » -> [(a,b)] (ints("3-5") donnerait [3,-5] !) | merge(iv) intervalles fermés fusionnés | total_len(iv) | prefix(a) sommes préfixes | windows(a,k)
          pairs(a) paires i<j (combinations(a,2))
 Les noms re-exportés : cache, Counter, defaultdict, deque, heappush, heappop, combinations, permutations, product,
@@ -45,7 +50,8 @@ from math import gcd, prod, comb, perm, isqrt
 __all__ = [n for n in """re sys cache Counter defaultdict deque heappush heappop combinations permutations product
 accumulate chain count reduce gcd prod comb perm isqrt lines paras read ints uints words chunks transpose gdict glist
 dims find N4 N8 DIRS nb4 nb8 inb rot_l rot_r manh neg flood show bfs dijkstra topo UF cycle lcm modinv crt divisors
-sieve digits sign shoelace min_period bisect_first ranges compress prefix2d rect_sum count_paths merge total_len prefix windows pairs""".split()]
+sieve digits sign shoelace min_period bisect_first ranges compress prefix2d rect_sum count_paths merge total_len prefix windows pairs
+astar popcount lowbit bits tomask submasks exact_cover maxflow bimatch memo deep shape_cells variants pack_bounds pack_exact pack_decide pack_count""".split()]
 
 # ---------- entrée ----------
 def lines(t): return t.strip("\n").split("\n") if t.strip() else []
@@ -243,3 +249,255 @@ def total_len(iv): return sum(b - a + 1 for a, b in merge(iv))
 def prefix(a): return [0] + list(accumulate(a))
 def windows(a, k): return [a[i:i + k] for i in range(len(a) - k + 1)]
 def pairs(a): return list(combinations(a, 2))
+
+# ---------- ajouts du 2026-12-10 (A*, bitsets, couverture exacte, flot/couplage, mémo profond, empaquetage de formes) ----------
+def astar(start, nbrs, h, goal):
+    """A* : nbrs(u) -> [(v, poids>=0)], h(u) heuristique ADMISSIBLE (ne surestime jamais), goal = nœud ou prédicat.
+    -> distance minimale du but, ou None si inatteignable. start peut être une liste de départs."""
+    starts = start if isinstance(start, list) else [start]
+    g = {}; hp = []; k = 0
+    for s in starts: g[s] = 0; heapq.heappush(hp, (h(s), 0, k, s)); k += 1
+    isgoal = goal if callable(goal) else (lambda u: u == goal)
+    while hp:
+        f, gu, _, u = heapq.heappop(hp)
+        if gu > g.get(u, 1 << 62): continue
+        if isgoal(u): return gu
+        for v, w in nbrs(u):
+            nv = gu + w
+            if nv < g.get(v, 1 << 62): g[v] = nv; k += 1; heapq.heappush(hp, (nv + h(v), nv, k, v))
+    return None
+
+def popcount(x): return bin(x).count("1")
+def lowbit(x): return x & -x
+def bits(x):
+    """Indices des bits à 1 de x, croissants."""
+    while x:
+        b = x & -x; yield b.bit_length() - 1; x ^= b
+def tomask(idx):
+    m = 0
+    for i in idx: m |= 1 << i
+    return m
+def submasks(m):
+    """Tous les sous-masques de m, de m jusqu'à 0 inclus."""
+    s = m
+    while True:
+        yield s
+        if s == 0: return
+        s = (s - 1) & m
+
+def exact_cover(rows, primary=None):
+    """Algorithm X (Knuth), dict de sets. rows = {nom: colonnes}. Colonnes « primaires » couvertes EXACTEMENT une fois (défaut : toutes) ;
+    les autres sont secondaires (au plus une fois). Générateur de solutions (listes de noms de lignes)."""
+    rows = {r: list(c) for r, c in rows.items()}
+    cols = set(c for cs in rows.values() for c in cs)
+    prim = set(cols if primary is None else primary)
+    X = {c: set() for c in cols | prim}
+    for r, cs in rows.items():
+        for c in cs: X[c].add(r)
+    def select(r):
+        saved = []
+        for j in rows[r]:
+            for i in X[j]:
+                for k in rows[i]:
+                    if k != j: X[k].discard(i)
+            saved.append(X.pop(j))
+        return saved
+    def deselect(r, saved):
+        for j in reversed(rows[r]):
+            X[j] = saved.pop()
+            for i in X[j]:
+                for k in rows[i]:
+                    if k != j: X[k].add(i)
+    sol = []
+    def solve():
+        live = [c for c in prim if c in X]
+        if not live: yield list(sol); return
+        c = min(live, key=lambda c: len(X[c]))
+        for r in sorted(X[c], key=repr):
+            sol.append(r); saved = select(r)
+            yield from solve()
+            deselect(r, saved); sol.pop()
+    yield from solve()
+
+def maxflow(edges, s, t):
+    """Flot maximum (Dinic). edges = [(u, v, capacité)] orientées (ajouter les deux sens pour une arête non orientée).
+    -> (valeur, S) où S = sommets atteignables depuis s dans le résiduel (côté s de la coupe minimale)."""
+    adj = defaultdict(list); to = []; cap = []
+    def add(u, v, c):
+        adj[u].append(len(to)); to.append(v); cap.append(c)
+        adj[v].append(len(to)); to.append(u); cap.append(0)
+    for u, v, c in edges: add(u, v, c)
+    flow = 0
+    while True:
+        lvl = {s: 0}; q = deque([s])
+        while q:
+            u = q.popleft()
+            for e in adj[u]:
+                if cap[e] > 0 and to[e] not in lvl: lvl[to[e]] = lvl[u] + 1; q.append(to[e])
+        if t not in lvl: return flow, set(lvl)
+        it = {u: 0 for u in lvl}
+        while True:   # DFS itératif (pas de récursion)
+            stack = [s]; path = []
+            pushed = 0
+            while stack:
+                u = stack[-1]
+                if u == t:
+                    f = min(cap[e] for e in path)
+                    for e in path: cap[e] -= f; cap[e ^ 1] += f
+                    pushed = f; break
+                lst = adj[u]
+                while it[u] < len(lst):
+                    e = lst[it[u]]; v = to[e]
+                    if cap[e] > 0 and lvl.get(v) == lvl[u] + 1: break
+                    it[u] += 1
+                if it[u] == len(lst):
+                    stack.pop(); lvl[u] = -1
+                    if path: path.pop()
+                    if stack: it[stack[-1]] += 1
+                else:
+                    e = lst[it[u]]; path.append(e); stack.append(to[e])
+            if not pushed: break
+            flow += pushed
+
+def bimatch(adj):
+    """Couplage biparti maximum (Hopcroft–Karp, itératif). adj = {gauche: [droites]}. -> dict {gauche: droite}."""
+    L = list(adj); mL = {}; mR = {}
+    INF = 1 << 60
+    while True:
+        dist = {}; q = deque()
+        for u in L:
+            if u not in mL: dist[u] = 0; q.append(u)
+        found = False
+        while q:
+            u = q.popleft()
+            for v in adj[u]:
+                w = mR.get(v)
+                if w is None: found = True
+                elif w not in dist: dist[w] = dist[u] + 1; q.append(w)
+        if not found: return mL
+        it = {u: iter(adj[u]) for u in L}
+        for root in L:
+            if root in mL: continue
+            stack = [root]; path = []
+            while stack:
+                u = stack[-1]; adv = False
+                for v in it[u]:
+                    w = mR.get(v)
+                    if w is None:
+                        path.append((u, v))
+                        for a, b in path: mL[a] = b; mR[b] = a
+                        stack = []; adv = True; break
+                    if dist.get(w) == dist[u] + 1:
+                        path.append((u, v)); stack.append(w); adv = True; break
+                if not adv:
+                    dist[u] = INF; stack.pop()
+                    if path: path.pop()
+
+def memo(f):
+    """@memo : mémoïsation en Python pur (arguments positionnels hachables) + limite de récursion relevée. Contrairement à functools.cache (en C),
+    pas de plafond de récursion C sous python3.12+ : avec deep(f, *args), une DP récursive de profondeur 1e5+ passe sous python3
+    (pypy3 peut lever RecursionError dès ~1e4 : dualrun garde alors la réponse de python3). f.cache = le dict, f.cache_clear()."""
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 1 << 20))
+    c = {}
+    def w(*a):
+        try: return c[a]
+        except KeyError: pass
+        v = f(*a); c[a] = v; return v
+    w.cache = c; w.cache_clear = c.clear; w.__name__ = getattr(f, "__name__", "memo"); w.__doc__ = f.__doc__
+    return w
+
+def deep(f, *args, stack_mb=512):
+    """Exécute f(*args) dans un fil à grosse pile (récursion profonde sans plantage). Relance l'exception éventuelle."""
+    import threading
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 1 << 20))
+    old = threading.stack_size(stack_mb * 1024 * 1024); box = {}
+    def run():
+        try: box["v"] = f(*args)
+        except BaseException as e: box["e"] = e
+    th = threading.Thread(target=run); th.start(); th.join(); threading.stack_size(old)
+    if "e" in box: raise box["e"]
+    return box.get("v")
+
+# --- formes (polyominos) et empaquetage, avec bornes SÛRES (style jour 12 de 2025)
+def shape_cells(t, ch="#"):
+    """Texte (ou liste de lignes) -> frozenset normalisé des cases (r, c) marquées ch."""
+    ls = t.split("\n") if isinstance(t, str) else list(t)
+    return _norm({(r, c) for r, l in enumerate(ls) for c, x in enumerate(l) if x == ch})
+def _norm(cells):
+    if not cells: return frozenset()
+    r0 = min(r for r, _ in cells); c0 = min(c for _, c in cells)
+    return frozenset((r - r0, c - c0) for r, c in cells)
+def variants(cells, flip=True):
+    """Orientations distinctes (4 rotations, + miroirs si flip), normalisées, ordre déterministe."""
+    out = set(); cur = set(cells)
+    for _ in range(4):
+        cur = {(c, -r) for r, c in cur}; out.add(_norm(cur))
+        if flip: out.add(_norm({(r, -c) for r, c in cur}))
+    return sorted(out, key=lambda s: sorted(s))
+def _bbox(cells): return (max(r for r, _ in cells) + 1, max(c for _, c in cells) + 1)
+
+def pack_bounds(H, W, shapes, counts, flip=True):
+    """Bornes SÛRES, sans recherche. -> (False, 'aire'|'taille') si IMPOSSIBLE (condition nécessaire violée),
+    (True, 'cases') si POSSIBLE (condition suffisante : chaque pièce tient dans sa propre case s×s disjointe), sinon (None, 'indécis')."""
+    used = [(shapes[i], k) for i, k in enumerate(counts) if k]
+    if not used: return True, "vide"
+    if sum(len(s) * k for s, k in used) > H * W: return False, "aire"
+    for s, _ in used:
+        if not any(_bbox(v)[0] <= H and _bbox(v)[1] <= W for v in variants(s, flip)): return False, "taille"
+    side = max(min(max(_bbox(v)) for v in variants(s, flip)) for s, _ in used)
+    if (H // side) * (W // side) >= sum(k for _, k in used): return True, "cases"
+    return None, "indécis"
+
+def pack_exact(H, W, shapes, counts, flip=True, limit=2_000_000):
+    """Recherche EXACTE (trous permis) : True si les pièces (counts[i] exemplaires de shapes[i]) tiennent sans chevauchement dans H×W,
+    False si c'est prouvé impossible, None si la limite de nœuds est atteinte (indécis : ne rien conclure)."""
+    pl = {}
+    for i, k in enumerate(counts):
+        if not k: continue
+        ms = set()
+        for v in variants(shapes[i], flip):
+            h, w = _bbox(v)
+            for r in range(H - h + 1):
+                for c in range(W - w + 1):
+                    m = 0
+                    for a, b in v: m |= 1 << ((r + a) * W + c + b)
+                    ms.add(m)
+        pl[i] = sorted(ms)
+        if not pl[i]: return False
+    order = sorted(pl, key=lambda i: (-len(shapes[i]), len(pl[i])))
+    pieces = [i for i in order for _ in range(counts[i])]
+    area_left = [0] * (len(pieces) + 1)
+    for j in range(len(pieces) - 1, -1, -1): area_left[j] = area_left[j + 1] + len(shapes[pieces[j]])
+    total = H * W; nodes = [0]
+    def go(j, used, start):
+        if j == len(pieces): return True
+        nodes[0] += 1
+        if nodes[0] > limit: raise OverflowError
+        if area_left[j] > total - popcount(used): return False
+        t = pieces[j]; lst = pl[t]
+        for idx in range(start, len(lst)):
+            m = lst[idx]
+            if m & used: continue
+            nxt = idx + 1 if (j + 1 < len(pieces) and pieces[j + 1] == t) else 0
+            if go(j + 1, used | m, nxt): return True
+        return False
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 10000))
+    try: return go(0, 0, 0)
+    except OverflowError: return None
+
+def pack_decide(H, W, shapes, counts, flip=True, limit=2_000_000):
+    """Bornes sûres d'abord, recherche exacte ensuite. -> (True/False/None, 'aire'|'taille'|'cases'|'exact'|'indécis')."""
+    v, how = pack_bounds(H, W, shapes, counts, flip)
+    if v is not None: return v, how
+    v = pack_exact(H, W, shapes, counts, flip, limit)
+    return v, ("exact" if v is not None else "indécis")
+
+def pack_count(regions, shapes, flip=True, limit=2_000_000):
+    """regions = [(H, W, counts)]. -> (nombre de régions où ça tient, [indices INDÉCIS], Counter des méthodes).
+    Soumettre seulement si la liste des indécis est VIDE (chaque région prouvée par une borne ou par la recherche exacte)."""
+    ok = 0; und = []; how = Counter()
+    for i, (H, W, cnt) in enumerate(regions):
+        v, h = pack_decide(H, W, shapes, cnt, flip, limit); how[h] += 1
+        if v is None: und.append(i)
+        elif v: ok += 1
+    return ok, und, how
