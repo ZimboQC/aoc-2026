@@ -1,5 +1,9 @@
 # Jour 10 / Day 10 — *Icy Expanse* (l'étendue gelée)
 
+![Claudia sur l'étendue gelée / Claudia on the Icy Expanse](viz/claudia-jour10.png)
+
+*🚂 Arrêt 10 du voyage de l'Avent de Claudia — « Icy Expanse » · Stop 10 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---
