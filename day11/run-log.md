@@ -1,0 +1,45 @@
+# Jour 11 — journal
+
+- 2026-12-10 23:59:01.764 EST — wait : jour 11, cible 2026-12-11 00:00:00.000
+- 2026-12-10 23:59:06.483 EST — horloge : serveur - local = +49 ms (± 58 ms, RTT 6 ms, 12 mesures)
+- 2026-12-10 23:59:38.660 EST — re-synchro : -18 ms (± 59 ms)
+- 2026-12-10 23:59:38.660 EST — départ visé à 00:00:00.018 EST (heure locale), soit minuit serveur + 0.00 s
+- 2026-12-11 00:00:00.018 EST — début des essais (T+0.000 s serveur)
+- 2026-12-11 00:00:00.088 EST — essai 1 : HTTP 200
+- 2026-12-11 00:00:00.089 EST — énoncé disponible (HTTP 200) à T+0.071 s serveur, essai 1, 69 ms après le début des essais
+- 2026-12-11 00:00:00.090 EST — puzzle.md écrit (1 partie(s) visible(s), 3384 car.)
+- 2026-12-11 00:00:00.093 EST — extraction automatique : partie 1 confiance haute, attendu 3545 (3 ms)
+- 2026-12-11 00:00:00.291 EST — input.txt reçu à T+0.273 s serveur (input téléchargé)
+- 2026-12-11 00:00:00.292 EST — affiché : énoncé + input, 203 ms après la réception de la page ; T+0.274 s serveur ; total depuis la commande 58.5 s
+- 2026-12-11 00:00:05.522 EST — go : 24 ligne(s) insérée(s) dans solve_a.py (bloc CODE 1), compilation OK (2 ms)
+- 2026-12-11 00:00:05.523 EST — solve_a : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-11 00:00:05.524 EST — MODE SOLO niveau 1 : solveur A seul, soumission immédiate (sans délai de grâce) si les garde-fous passent
+- 2026-12-11 00:00:05.525 EST — course niveau 1 : solveurs a lancés (grâce 5 s, soumission réelle)
+- 2026-12-11 00:00:05.652 EST — solveur A HORS COURSE (0.13 s) : code 1, ValueError: invalid literal for int() with base 10: 'acc' | [pypy3 aussi en échec] ValueError: invalid literal for int() with base 10: 'acc'
+- 2026-12-11 00:00:05.652 EST — TOUS les solveurs ont échoué : rien à soumettre
+- 2026-12-11 00:00:11.711 EST — go : 24 ligne(s) insérée(s) dans solve_a.py (bloc CODE 1), compilation OK (2 ms)
+- 2026-12-11 00:00:11.713 EST — solve_a : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-11 00:00:11.714 EST — MODE SOLO niveau 1 : solveur A seul, soumission immédiate (sans délai de grâce) si les garde-fous passent
+- 2026-12-11 00:00:11.714 EST — course niveau 1 : solveurs a lancés (grâce 5 s, soumission réelle)
+- 2026-12-11 00:00:11.751 EST — solveur A a fini en 0.04 s : 20000939
+- 2026-12-11 00:00:11.752 EST — solveur A : interpréteur gagnant = python3 19 ms
+- 2026-12-11 00:00:11.753 EST — garde-fous du mode solo : OK (exemple vérifié, réponse plausible, extraction fiable)
+- 2026-12-11 00:00:11.753 EST — soumission : gagnant A (seul solveur valide), réponse 20000939, 0.04 s après le lancement
+- 2026-12-11 00:00:11.753 EST — POST niveau 1 réponse 20000939 (solveur A), tentative 1
+- 2026-12-11 00:00:11.827 EST — verdict (74 ms, HTTP 200) : right — That's the right answer! You are one gold star closer to collecting the present supplies. [Continue to Part Two]
+- 2026-12-11 00:00:11.828 EST — ÉTOILE niveau 1 (réponse 20000939, solveur A)
+- 2026-12-11 00:00:11.844 EST — partie 2 chargée et affichée 16 ms après le verdict ; puzzle.md mis à jour
+- 2026-12-11 00:03:31.715 EST — go : 27 ligne(s) insérée(s) dans solve_a.py (bloc CODE 2), compilation OK (5 ms)
+- 2026-12-11 00:03:31.803 EST — go : 62 ligne(s) insérée(s) dans solve_b.py (bloc CODE 2), compilation OK (3 ms)
+- 2026-12-11 00:03:31.810 EST — solve_a : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-11 00:03:31.812 EST — solve_b : python3 ET pypy3 en parallèle (le premier fini gagne)
+- 2026-12-11 00:03:31.813 EST — course niveau 2 : solveurs a,b lancés (grâce 5 s, soumission réelle)
+- 2026-12-11 00:03:32.185 EST — solveur B HORS COURSE (0.38 s) : code 1, AssertionError | [pypy3 aussi en échec] AssertionError
+- 2026-12-11 00:03:32.245 EST — solveur A a fini en 0.44 s : 181611556387898
+- 2026-12-11 00:03:32.245 EST — solveur A : interpréteur gagnant = python3 409 ms
+- 2026-12-11 00:03:32.248 EST — soumission : gagnant A (seul solveur valide), réponse 181611556387898, 0.44 s après le lancement
+- 2026-12-11 00:03:32.249 EST — POST niveau 2 réponse 181611556387898 (solveur A), tentative 1
+- 2026-12-11 00:03:32.340 EST — verdict (91 ms, HTTP 200) : right — That's the right answer! You are one gold star closer to collecting the present supplies. You have completed Day 11! You can [Share] this vi
+- 2026-12-11 00:03:32.340 EST — ÉTOILE niveau 2 (réponse 181611556387898, solveur A) — jour complété
+
+- Écart depuis minuit : ★1 à +11,8 s (mode solo, python3) ; ★2 à +3 min 32,3 s (course A/B, seul solveur valide A, python3 ; B planté). Tour de l agent en partie 1 : ~5,2 s (affichage 00:00:00,29 → premier go 00:00:05,5).

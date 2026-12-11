@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "when": "2026-12-11T00:22:47-05:00",
+    "tz_label": "America/Toronto",
+    "nproc": 8,
+    "load_before": [
+      2.291015625,
+      1.52197265625,
+      1.0107421875
+    ],
+    "load_after": [
+      4.3515625,
+      2.83349609375,
+      1.626953125
+    ],
+    "rounds": 5,
+    "per_round": 6,
+    "n_run": 30,
+    "wall": "CLOCK_MONOTONIC autour du fork/exec/wait4 d un petit superviseur C (bench/rusage_wrap.c) : processus cible seul, hors harnais Python",
+    "cpu": "ru_utime + ru_stime du processus cible, via wait4 dans le superviseur C",
+    "max_rss": "ru_maxrss du processus cible (KiB, Linux), via wait4 dans le superviseur C ; un wait4 depuis Python gonfle ce chiffre (clone de l interpréteur avant exec)",
+    "inner": "fichier déjà lu en mémoire ; analyse du programme + partie 1 (interprétation) + partie 2 (remontée par intervalles) ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse",
+    "inner_warmup": 30,
+    "inner_n": 100,
+    "inner_iters_override": {
+      "Python (best.py)": {
+        "warmup": 2,
+        "n": 10
+      },
+      "Python (best.py, pypy3)": {
+        "warmup": 5,
+        "n": 20
+      }
+    },
+    "input_lines": 178,
+    "input_bytes": 5447
+  },
+  "versions": {
+    "C (gcc -O2)": "gcc (Debian 14.2.0-19) 14.2.0",
+    "Rust (rustc -O3)": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+    "Go (go build)": "go version go1.27.3 linux/amd64",
+    "Assembleur (NASM)": "NASM version 2.16.03 ; GNU ld (GNU Binutils for Debian) 2.44",
+    "COBOL (GnuCOBOL -O2)": "cobc (GnuCOBOL) 3.2.0",
+    "Java (javac)": "javac 21.0.13.1 ; openjdk version \"21.0.13.1\" 2026-11-17",
+    "JavaScript (Node)": "Node v24.22.3",
+    "Python (best.py)": "Python 3.13.5",
+    "Python (best.py, pypy3)": "Python 3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27) [PyPy 8.0.1 with GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+    "awk": "mawk 1.3.4 20250131"
+  },
+  "flags": {
+    "C (gcc -O2)": "gcc -O2 (-lm)",
+    "Rust (rustc -O3)": "rustc -C opt-level=3",
+    "Go (go build)": "go build (GOFLAGS=-trimpath, GOCACHE vidé à chaque mesure de compilation)",
+    "Assembleur (NASM)": "nasm -f elf64 && ld (aucun libc, binaire statique)",
+    "COBOL (GnuCOBOL -O2)": "cobc -x -O2 -free",
+    "Java (javac)": "javac, puis java (flags JVM par défaut, mixed mode)",
+    "JavaScript (Node)": "node (flags par défaut)",
+    "Python (best.py)": "python3 (flags par défaut)",
+    "Python (best.py, pypy3)": "pypy3 (flags par défaut)",
+    "awk": "awk -f (mawk), les deux parties : remontée par intervalles, tri fusion maison (doubles exacts < 2^53)"
+  },
+  "build": {
+    "C (gcc -O2)": {
+      "min_ms": 101.49869899942132,
+      "median_ms": 104.24977900038357,
+      "max_ms": 112.71607900016534,
+      "n": 3
+    },
+    "Rust (rustc -O3)": {
+      "min_ms": 557.2856910002884,
+      "median_ms": 561.7624369988334,
+      "max_ms": 648.6527470005967,
+      "n": 3
+    },
+    "Go (go build)": {
+      "min_ms": 2811.9667659993866,
+      "median_ms": 2970.6401029998233,
+      "max_ms": 2993.5546520009666,
+      "n": 3
+    },
+    "Assembleur (NASM)": {
+      "min_ms": 8.403243999055121,
+      "median_ms": 8.655833000375424,
+      "max_ms": 9.127502999035642,
+      "n": 3
+    },
+    "COBOL (GnuCOBOL -O2)": {
+      "min_ms": 243.26175100031833,
+      "median_ms": 246.16989300011483,
+      "max_ms": 265.64443000097526,
+      "n": 3
+    },
+    "Java (javac)": {
+      "min_ms": 475.0410569995438,
+      "median_ms": 496.41401799999585,
+      "max_ms": 518.7814700002491,
+      "n": 3
+    }
+  },
+  "run": {
+    "C (gcc -O2)": {
+      "elapsed": {
+        "min_ms": 36.592707000000004,
+        "median_ms": 37.8987455,
+        "max_ms": 52.204105,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 36.507999999999996,
+        "median_ms": 37.69649999999999,
+        "max_ms": 52.077999999999996,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 6672,
+        "median": 6794.0,
+        "max": 6900,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "Rust (rustc -O3)": {
+      "elapsed": {
+        "min_ms": 11.669755,
+        "median_ms": 12.4807305,
+        "max_ms": 19.874429,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 11.583,
+        "median_ms": 12.389000000000001,
+        "max_ms": 16.969,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 6748,
+        "median": 6810.0,
+        "max": 6972,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "Go (go build)": {
+      "elapsed": {
+        "min_ms": 24.464548,
+        "median_ms": 27.1307495,
+        "max_ms": 66.86963899999999,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 27.646,
+        "median_ms": 31.006,
+        "max_ms": 41.013,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 10268,
+        "median": 13218.0,
+        "max": 17176,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "Assembleur (NASM)": {
+      "elapsed": {
+        "min_ms": 41.862362,
+        "median_ms": 42.8306325,
+        "max_ms": 57.137458,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 41.763,
+        "median_ms": 42.59499999999999,
+        "max_ms": 57.046,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 2816,
+        "median": 2816.0,
+        "max": 2816,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "COBOL (GnuCOBOL -O2)": {
+      "elapsed": {
+        "min_ms": 166.607895,
+        "median_ms": 169.5858395,
+        "max_ms": 194.825088,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 166.46099999999998,
+        "median_ms": 169.4565,
+        "max_ms": 194.678,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 28464,
+        "median": 28554.0,
+        "max": 28720,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "Java (javac)": {
+      "elapsed": {
+        "min_ms": 134.38844899999998,
+        "median_ms": 149.94900249999998,
+        "max_ms": 198.282292,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 189.829,
+        "median_ms": 237.291,
+        "max_ms": 314.704,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 135660,
+        "median": 138152.0,
+        "max": 141400,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "JavaScript (Node)": {
+      "elapsed": {
+        "min_ms": 263.10841600000003,
+        "median_ms": 305.6034405,
+        "max_ms": 387.843565,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 407.78999999999996,
+        "median_ms": 470.103,
+        "max_ms": 545.256,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 240788,
+        "median": 246362.0,
+        "max": 257576,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "Python (best.py)": {
+      "elapsed": {
+        "min_ms": 277.125094,
+        "median_ms": 283.784383,
+        "max_ms": 360.258998,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 275.25899999999996,
+        "median_ms": 283.6785,
+        "max_ms": 360.15599999999995,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 44668,
+        "median": 44896.0,
+        "max": 44964,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "Python (best.py, pypy3)": {
+      "elapsed": {
+        "min_ms": 186.778437,
+        "median_ms": 220.251863,
+        "max_ms": 266.920428,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 186.628,
+        "median_ms": 219.72449999999998,
+        "max_ms": 266.70899999999995,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 258664,
+        "median": 258804.0,
+        "max": 258884,
+        "n": 30,
+        "unit": "KiB"
+      }
+    },
+    "awk": {
+      "elapsed": {
+        "min_ms": 3301.164877,
+        "median_ms": 3351.0507175,
+        "max_ms": 3485.930738,
+        "n": 30
+      },
+      "cpu": {
+        "min_ms": 3300.297,
+        "median_ms": 3349.111,
+        "max_ms": 3485.679,
+        "n": 30
+      },
+      "max_rss_kib": {
+        "min": 51820,
+        "median": 51866.0,
+        "max": 52000,
+        "n": 30,
+        "unit": "KiB"
+      }
+    }
+  },
+  "inner": {
+    "C (gcc -O2)": {
+      "median_us": 34108.764,
+      "min_us": 33250.622,
+      "max_us": 37554.483,
+      "mean_us": 34130.061,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; analyse du programme + partie 1 (interprétation) + partie 2 (remontée par intervalles) ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Rust (rustc -O3)": {
+      "median_us": 9712.369,
+      "min_us": 9562.924,
+      "max_us": 13757.34,
+      "mean_us": 9983.451,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; analyse du programme + partie 1 (interprétation) + partie 2 (remontée par intervalles) ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Go (go build)": {
+      "median_us": 24732.63,
+      "min_us": 22427.428,
+      "max_us": 60647.724,
+      "mean_us": 25968.61,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; analyse du programme + partie 1 (interprétation) + partie 2 (remontée par intervalles) ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Java (javac)": {
+      "median_us": 10491.737,
+      "min_us": 10197.678,
+      "max_us": 29181.913,
+      "mean_us": 11960.143,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; analyse du programme + partie 1 (interprétation) + partie 2 (remontée par intervalles) ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "JavaScript (Node)": {
+      "median_us": 175675.381,
+      "min_us": 141560.511,
+      "max_us": 231966.023,
+      "mean_us": 175950.379,
+      "n": 100,
+      "warmup": 30,
+      "note": "fichier déjà lu en mémoire ; analyse du programme + partie 1 (interprétation) + partie 2 (remontée par intervalles) ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Python (best.py)": {
+      "median_us": 258044.943,
+      "min_us": 256306.871,
+      "max_us": 261004.955,
+      "mean_us": 258079.103,
+      "n": 10,
+      "warmup": 2,
+      "note": "fichier déjà lu en mémoire ; analyse du programme + partie 1 (interprétation) + partie 2 (remontée par intervalles) ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    },
+    "Python (best.py, pypy3)": {
+      "median_us": 76095.209,
+      "min_us": 70981.772,
+      "max_us": 81364.211,
+      "mean_us": 76210.217,
+      "n": 20,
+      "warmup": 5,
+      "note": "fichier déjà lu en mémoire ; analyse du programme + partie 1 (interprétation) + partie 2 (remontée par intervalles) ; tout est refait à chaque itération ; réchauffement puis médiane de N itérations individuelles ; chaque itération doit reproduire la même réponse"
+    }
+  },
+  "inner_skipped": {
+    "Assembleur (NASM)": "horloge haute résolution à exposer sans libc (clock_gettime + tri), pas fait pour rester simple",
+    "COBOL (GnuCOBOL -O2)": "chronométrage nanoseconde mal commode en COBOL standard, pas fait pour rester simple",
+    "SQL (sqlite3)": "processus unique par requête, pas une boucle in-process du même calcul",
+    "awk": "pas ajouté : ce serait un autre programme que le script publié"
+  },
+  "errors": 0
+}
