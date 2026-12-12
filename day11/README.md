@@ -1,5 +1,9 @@
 # Jour 11 / Day 11 — *Sprawling Warehouse* (l'entrepôt tentaculaire)
 
+![Claudia dans l'entrepôt tentaculaire / Claudia in the Sprawling Warehouse](viz/claudia-jour11.png)
+
+*🚂 Arrêt 11 du voyage de l'Avent de Claudia — « Sprawling Warehouse » · Stop 11 of Claudia's Advent journey.*
+
 [Français](#francais) · [English](#english)
 
 ---

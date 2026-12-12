@@ -15,9 +15,9 @@ Chaque nuit, le train s'arrête dans le décor de l'énigme : [Claudia](https://
 |:---:|:---:|:---:|:---:|
 | [![Jour 5](day05/viz/claudia-jour05.png)](day05/README.md) | [![Jour 6](day06/viz/claudia-jour06.png)](day06/README.md) | [![Jour 7](day07/viz/claudia-jour07.png)](day07/README.md) | [![Jour 8](day08/viz/claudia-jour08.png)](day08/README.md) |
 
-| Jour 9 · Peaceful Parlor | Jour 10 · Icy Expanse |
-|:---:|:---:|
-| [![Jour 9](day09/viz/claudia-jour09.png)](day09/README.md) | [![Jour 10](day10/viz/claudia-jour10.png)](day10/README.md) |
+| Jour 9 · Peaceful Parlor | Jour 10 · Icy Expanse | Jour 11 · Sprawling Warehouse |
+|:---:|:---:|:---:|
+| [![Jour 9](day09/viz/claudia-jour09.png)](day09/README.md) | [![Jour 10](day10/viz/claudia-jour10.png)](day10/README.md) | [![Jour 11](day11/viz/claudia-jour11.png)](day11/README.md) |
 <!-- tournee:fin -->
 
 
